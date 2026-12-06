@@ -1,0 +1,179 @@
+{
+  "stages": [
+    {
+      "stage": "data generation + processing (validate, clean, features)",
+      "seconds": 0.223,
+      "python_peak_alloc_mb": 19.2,
+      "rss_mb_after": 138.0
+    },
+    {
+      "stage": "anomaly detection: fit baseline",
+      "seconds": 0.018,
+      "python_peak_alloc_mb": 4.0,
+      "rss_mb_after": 138.0
+    },
+    {
+      "stage": "anomaly detection: detect (3 methods)",
+      "seconds": 0.127,
+      "python_peak_alloc_mb": 9.5,
+      "rss_mb_after": 139.0
+    },
+    {
+      "stage": "causal discovery (20 bootstrap resamples)",
+      "seconds": 0.557,
+      "python_peak_alloc_mb": 10.9,
+      "rss_mb_after": 143.0
+    },
+    {
+      "stage": "root-cause ranking",
+      "seconds": 0.027,
+      "python_peak_alloc_mb": 1.5,
+      "rss_mb_after": 143.0
+    },
+    {
+      "stage": "structural model fit + anchor (30-member bootstrap)",
+      "seconds": 0.033,
+      "python_peak_alloc_mb": 0.5,
+      "rss_mb_after": 143.0
+    },
+    {
+      "stage": "simulation: baseline (point + 30-member ensemble)",
+      "seconds": 0.01,
+      "python_peak_alloc_mb": 0.7,
+      "rss_mb_after": 143.0
+    },
+    {
+      "stage": "simulation: one what-if (point + ensemble)",
+      "seconds": 0.007,
+      "python_peak_alloc_mb": 0.7,
+      "rss_mb_after": 143.0
+    },
+    {
+      "stage": "optimization (full search)",
+      "seconds": 2.273,
+      "python_peak_alloc_mb": 17.7,
+      "rss_mb_after": 148.0
+    },
+    {
+      "stage": "sensor diagnostics",
+      "seconds": 0.027,
+      "python_peak_alloc_mb": 3.8,
+      "rss_mb_after": 148.0
+    }
+  ],
+  "api": [
+    {
+      "endpoint": "POST /datasets/generate",
+      "cold_s": 0.87
+    },
+    {
+      "endpoint": "POST /datasets/{id}/anomaly-runs",
+      "cold_s": 0.21
+    },
+    {
+      "endpoint": "POST /datasets/{id}/causal-runs",
+      "cold_s": 1.11
+    },
+    {
+      "endpoint": "POST /causal-runs/{id}/optimizations (first call: engine build + search; repeats served from the engine cache)",
+      "cold_s": 2.32,
+      "n": 3,
+      "mean_ms": 6.2,
+      "p95_ms": 6.7,
+      "max_ms": 6.7,
+      "throughput_rps": 162.1
+    },
+    {
+      "endpoint": "POST /causal-runs/{id}/comparisons",
+      "n": 3,
+      "mean_ms": 18.0,
+      "p95_ms": 18.4,
+      "max_ms": 18.4,
+      "throughput_rps": 55.5
+    },
+    {
+      "endpoint": "POST /causal-runs/{id}/reliability/recommendation (first call, after the optimization above)",
+      "cold_s": 0.06,
+      "n": 3,
+      "mean_ms": 31.1,
+      "p95_ms": 31.4,
+      "max_ms": 31.4,
+      "throughput_rps": 32.2
+    },
+    {
+      "endpoint": "GET /causal-runs/{id}/reliability",
+      "n": 30,
+      "mean_ms": 9.1,
+      "p95_ms": 10.4,
+      "max_ms": 10.9,
+      "throughput_rps": 109.7
+    },
+    {
+      "endpoint": "GET /causal-runs/{id}/sensor-diagnostics",
+      "n": 30,
+      "mean_ms": 4.4,
+      "p95_ms": 5.2,
+      "max_ms": 5.5,
+      "throughput_rps": 226.9
+    },
+    {
+      "endpoint": "GET /causal-runs/{id}/dashboard (optimization memoised)",
+      "n": 30,
+      "mean_ms": 41.6,
+      "p95_ms": 52.3,
+      "max_ms": 58.8,
+      "throughput_rps": 24.1
+    },
+    {
+      "endpoint": "GET /causal-runs/{id}/graph",
+      "n": 30,
+      "mean_ms": 5.3,
+      "p95_ms": 6.1,
+      "max_ms": 8.8,
+      "throughput_rps": 188.6
+    },
+    {
+      "endpoint": "GET /causal-runs/{id}/root-causes",
+      "n": 30,
+      "mean_ms": 4.7,
+      "p95_ms": 5.7,
+      "max_ms": 6.0,
+      "throughput_rps": 211.6
+    },
+    {
+      "endpoint": "GET /causal-runs/{id}/simulations (DB query)",
+      "n": 30,
+      "mean_ms": 4.4,
+      "p95_ms": 5.1,
+      "max_ms": 6.8,
+      "throughput_rps": 229.1
+    },
+    {
+      "endpoint": "GET /datasets (DB query)",
+      "n": 30,
+      "mean_ms": 3.4,
+      "p95_ms": 3.9,
+      "max_ms": 4.0,
+      "throughput_rps": 297.1
+    },
+    {
+      "endpoint": "GET /health",
+      "n": 30,
+      "mean_ms": 2.7,
+      "p95_ms": 2.8,
+      "max_ms": 3.1,
+      "throughput_rps": 375.1
+    },
+    {
+      "endpoint": "API failure rate over 30 GETs",
+      "failures": 0,
+      "n": 30
+    }
+  ],
+  "info": {
+    "n_rows": 10000,
+    "incident": "incident_1",
+    "optimizer_status": "partial",
+    "n_evaluations": 784
+  }
+}

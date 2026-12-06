@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment (keep the example file)
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Generated data (keep folder placeholders)
+backend/datasets/raw/*
+backend/datasets/processed/*
+backend/datasets/metadata/*
+!backend/datasets/raw/.gitkeep
+!backend/datasets/processed/.gitkeep
+!backend/datasets/metadata/.gitkeep
+*.db

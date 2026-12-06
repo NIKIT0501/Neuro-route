@@ -1,0 +1,1331 @@
+{
+ "pipeline": [
+  {
+   "stage": "data_input",
+   "status": "done",
+   "detail": "Dataset ingested, validated, cleaned.",
+   "endpoint": "/api/v1/datasets/ds_20da6b7850d4"
+  },
+  {
+   "stage": "data_quality",
+   "status": "done",
+   "detail": "Sensor diagnostics: frozen, gap, spike, shift/drift, propagation check.",
+   "endpoint": "/api/v1/causal-runs/crun_3ee679da9963/sensor-diagnostics"
+  },
+  {
+   "stage": "anomaly_detection",
+   "status": "done",
+   "detail": "Context-aware detectors and severity.",
+   "endpoint": "/api/v1/anomaly-runs/run_bde0e4d079a9/anomalies"
+  },
+  {
+   "stage": "causal_discovery",
+   "status": "done",
+   "detail": "Lagged causal graph (hypotheses, not proven).",
+   "endpoint": "/api/v1/causal-runs/crun_3ee679da9963/graph"
+  },
+  {
+   "stage": "root_cause",
+   "status": "done",
+   "detail": "Ranked root-cause hypotheses per incident.",
+   "endpoint": "/api/v1/causal-runs/crun_3ee679da9963/root-causes"
+  },
+  {
+   "stage": "confidence",
+   "status": "done",
+   "detail": "Separate evidence indices per component.",
+   "endpoint": "/api/v1/causal-runs/crun_3ee679da9963/reliability"
+  },
+  {
+   "stage": "what_if",
+   "status": "available",
+   "detail": "Run do()-style scenarios on the structural model.",
+   "endpoint": "/api/v1/causal-runs/crun_3ee679da9963/scenarios"
+  },
+  {
+   "stage": "optimization",
+   "status": "done",
+   "detail": "Smallest effective, safe intervention set.",
+   "endpoint": "/api/v1/causal-runs/crun_3ee679da9963/optimizations"
+  },
+  {
+   "stage": "recommendation",
+   "status": "done",
+   "detail": "Recommendation with its own confidence.",
+   "endpoint": "/api/v1/causal-runs/crun_3ee679da9963/reliability/recommendation"
+  }
+ ],
+ "overview": {
+  "run_id": "crun_3ee679da9963",
+  "dataset_id": "ds_20da6b7850d4",
+  "anomaly_run_id": "run_bde0e4d079a9",
+  "selected_incident_id": "incident_1",
+  "n_edges": 8,
+  "n_incidents": 3,
+  "incidents": [
+   {
+    "id": "incident_1",
+    "kind": "failure",
+    "start": "2026-01-01T07:17:00",
+    "end": "2026-01-01T09:09:00",
+    "max_severity": "HIGH",
+    "anomalous_variables": [
+     "coolant_flow_lpm",
+     "coolant_temp_c",
+     "motor_temp_c"
+    ],
+    "top_root_candidate": "coolant_flow_lpm",
+    "top_root_confidence": 0.954
+   },
+   {
+    "id": "incident_2",
+    "kind": "failure",
+    "start": "2026-01-02T00:14:00",
+    "end": "2026-01-02T03:59:00",
+    "max_severity": "CRITICAL",
+    "anomalous_variables": [
+     "conveyor_speed_mps",
+     "hydraulic_pressure_bar",
+     "production_output_upm"
+    ],
+    "top_root_candidate": "hydraulic_pressure_bar",
+    "top_root_confidence": 1.0
+   },
+   {
+    "id": "incident_3",
+    "kind": "failure",
+    "start": "2026-01-04T00:19:00",
+    "end": "2026-01-04T08:27:00",
+    "max_severity": "CRITICAL",
+    "anomalous_variables": [
+     "conveyor_speed_mps",
+     "coolant_flow_lpm",
+     "coolant_temp_c",
+     "hydraulic_pressure_bar",
+     "motor_temp_c",
+     "motor_vibration_mm_s",
+     "power_kw",
+     "production_output_upm"
+    ],
+    "top_root_candidate": "coolant_flow_lpm",
+    "top_root_confidence": 0.525
+   }
+  ],
+  "reliability_overall": "high",
+  "reliability_limiting_component": "data_quality"
+ },
+ "causal_graph": {
+  "run_id": "crun_3ee679da9963",
+  "nodes": [
+   {
+    "id": "load_setpoint_pct",
+    "label": "Commanded production load",
+    "unit": "%",
+    "role": "controllable",
+    "component": "production_line",
+    "exogenous": true,
+    "anomaly": {
+     "status": "normal",
+     "count": 0,
+     "max_severity": null,
+     "incident_ids": []
+    },
+    "root_cause": null,
+    "downstream_impact": false,
+    "explained_effect": false
+   },
+   {
+    "id": "ambient_temp_c",
+    "label": "Ambient air temperature",
+    "unit": "\u00b0C",
+    "role": "exogenous",
+    "component": "environment",
+    "exogenous": true,
+    "anomaly": {
+     "status": "normal",
+     "count": 0,
+     "max_severity": null,
+     "incident_ids": []
+    },
+    "root_cause": null,
+    "downstream_impact": false,
+    "explained_effect": false
+   },
+   {
+    "id": "motor_rpm",
+    "label": "Motor shaft speed",
+    "unit": "rpm",
+    "role": "internal",
+    "component": "motor",
+    "exogenous": false,
+    "anomaly": {
+     "status": "normal",
+     "count": 0,
+     "max_severity": null,
+     "incident_ids": []
+    },
+    "root_cause": null,
+    "downstream_impact": false,
+    "explained_effect": false
+   },
+   {
+    "id": "coolant_flow_lpm",
+    "label": "Coolant flow rate",
+    "unit": "L/min",
+    "role": "controllable",
+    "component": "cooling_system",
+    "exogenous": false,
+    "anomaly": {
+     "status": "anomalous",
+     "count": 4,
+     "max_severity": "CRITICAL",
+     "incident_ids": [
+      "incident_1",
+      "incident_3"
+     ]
+    },
+    "root_cause": {
+     "incident_id": "incident_1",
+     "rank": 1,
+     "confidence": 0.954,
+     "score": 1.0
+    },
+    "downstream_impact": false,
+    "explained_effect": false
+   },
+   {
+    "id": "coolant_temp_c",
+    "label": "Coolant temperature",
+    "unit": "\u00b0C",
+    "role": "internal",
+    "component": "cooling_system",
+    "exogenous": false,
+    "anomaly": {
+     "status": "anomalous",
+     "count": 4,
+     "max_severity": "CRITICAL",
+     "incident_ids": [
+      "incident_1",
+      "incident_3"
+     ]
+    },
+    "root_cause": null,
+    "downstream_impact": true,
+    "explained_effect": true
+   },
+   {
+    "id": "motor_temp_c",
+    "label": "Motor winding temperature (temperature sensor)",
+    "unit": "\u00b0C",
+    "role": "internal",
+    "component": "motor",
+    "exogenous": false,
+    "anomaly": {
+     "status": "anomalous",
+     "count": 4,
+     "max_severity": "CRITICAL",
+     "incident_ids": [
+      "incident_1",
+      "incident_3"
+     ]
+    },
+    "root_cause": null,
+    "downstream_impact": true,
+    "explained_effect": true
+   },
+   {
+    "id": "motor_vibration_mm_s",
+    "label": "Motor vibration RMS velocity (vibration sensor)",
+    "unit": "mm/s",
+    "role": "internal",
+    "component": "motor",
+    "exogenous": false,
+    "anomaly": {
+     "status": "anomalous",
+     "count": 2,
+     "max_severity": "CRITICAL",
+     "incident_ids": [
+      "incident_3"
+     ]
+    },
+    "root_cause": null,
+    "downstream_impact": false,
+    "explained_effect": false
+   },
+   {
+    "id": "hydraulic_pressure_bar",
+    "label": "Hydraulic line pressure (pressure sensor)",
+    "unit": "bar",
+    "role": "controllable",
+    "component": "hydraulic_pump",
+    "exogenous": false,
+    "anomaly": {
+     "status": "anomalous",
+     "count": 4,
+     "max_severity": "CRITICAL",
+     "incident_ids": [
+      "incident_2",
+      "incident_3"
+     ]
+    },
+    "root_cause": null,
+    "downstream_impact": false,
+    "explained_effect": false
+   },
+   {
+    "id": "conveyor_speed_mps",
+    "label": "Conveyor belt speed",
+    "unit": "m/s",
+    "role": "internal",
+    "component": "conveyor_belt",
+    "exogenous": false,
+    "anomaly": {
+     "status": "anomalous",
+     "count": 4,
+     "max_severity": "CRITICAL",
+     "incident_ids": [
+      "incident_2",
+      "incident_3"
+     ]
+    },
+    "root_cause": null,
+    "downstream_impact": false,
+    "explained_effect": false
+   },
+   {
+    "id": "power_kw",
+    "label": "Electrical power consumption (power monitor)",
+    "unit": "kW",
+    "role": "internal",
+    "component": "motor",
+    "exogenous": false,
+    "anomaly": {
+     "status": "anomalous",
+     "count": 2,
+     "max_severity": "MEDIUM",
+     "incident_ids": [
+      "incident_3"
+     ]
+    },
+    "root_cause": null,
+    "downstream_impact": false,
+    "explained_effect": false
+   },
+   {
+    "id": "production_output_upm",
+    "label": "Production output",
+    "unit": "units/min",
+    "role": "kpi",
+    "component": "conveyor_belt",
+    "exogenous": false,
+    "anomaly": {
+     "status": "anomalous",
+     "count": 4,
+     "max_severity": "CRITICAL",
+     "incident_ids": [
+      "incident_2",
+      "incident_3"
+     ]
+    },
+    "root_cause": null,
+    "downstream_impact": false,
+    "explained_effect": false
+   }
+  ],
+  "edges": [
+   {
+    "id": "load_setpoint_pct->motor_rpm",
+    "source": "load_setpoint_pct",
+    "target": "motor_rpm",
+    "direction": "directed",
+    "lag": 1,
+    "contemporaneous": false,
+    "sign": "+",
+    "weight": 0.7062,
+    "confidence": 1.0,
+    "status": "supported",
+    "style": "solid",
+    "on_root_path": false,
+    "evidence": [
+     "Partial correlation +0.71 at lag 1 (p=2.1e-223) after conditioning on the target's other parents and the source's own parents.",
+     "Appeared in 30 of 30 block-bootstrap resamples.",
+     "The source value 1 step(s) earlier helps predict the target: temporal precedence.",
+     "Domain knowledge: the source is a plant input, consistent with it being a cause."
+    ]
+   },
+   {
+    "id": "motor_rpm->hydraulic_pressure_bar",
+    "source": "motor_rpm",
+    "target": "hydraulic_pressure_bar",
+    "direction": "directed",
+    "lag": 1,
+    "contemporaneous": false,
+    "sign": "+",
+    "weight": 0.2368,
+    "confidence": 1.0,
+    "status": "supported",
+    "style": "solid",
+    "on_root_path": false,
+    "evidence": [
+     "Partial correlation +0.24 at lag 1 (p=2.7e-18) after conditioning on the target's other parents and the source's own parents.",
+     "Appeared in 30 of 30 block-bootstrap resamples.",
+     "The source value 1 step(s) earlier helps predict the target: temporal precedence."
+    ]
+   },
+   {
+    "id": "conveyor_speed_mps->production_output_upm",
+    "source": "conveyor_speed_mps",
+    "target": "production_output_upm",
+    "direction": "directed",
+    "lag": 1,
+    "contemporaneous": false,
+    "sign": "+",
+    "weight": 0.2059,
+    "confidence": 1.0,
+    "status": "supported",
+    "style": "solid",
+    "on_root_path": false,
+    "evidence": [
+     "Partial correlation +0.21 at lag 1 (p=3.6e-14) after conditioning on the target's other parents and the source's own parents.",
+     "Appeared in 30 of 30 block-bootstrap resamples.",
+     "The source value 1 step(s) earlier helps predict the target: temporal precedence."
+    ]
+   },
+   {
+    "id": "hydraulic_pressure_bar->conveyor_speed_mps",
+    "source": "hydraulic_pressure_bar",
+    "target": "conveyor_speed_mps",
+    "direction": "directed",
+    "lag": 1,
+    "contemporaneous": false,
+    "sign": "+",
+    "weight": 0.1742,
+    "confidence": 1.0,
+    "status": "supported",
+    "style": "solid",
+    "on_root_path": false,
+    "evidence": [
+     "Partial correlation +0.17 at lag 1 (p=2e-10) after conditioning on the target's other parents and the source's own parents.",
+     "Appeared in 30 of 30 block-bootstrap resamples.",
+     "The source value 1 step(s) earlier helps predict the target: temporal precedence."
+    ]
+   },
+   {
+    "id": "ambient_temp_c->coolant_temp_c",
+    "source": "ambient_temp_c",
+    "target": "coolant_temp_c",
+    "direction": "directed",
+    "lag": 1,
+    "contemporaneous": false,
+    "sign": "+",
+    "weight": 0.1472,
+    "confidence": 1.0,
+    "status": "supported",
+    "style": "solid",
+    "on_root_path": false,
+    "evidence": [
+     "Partial correlation +0.15 at lag 1 (p=7.1e-08) after conditioning on the target's other parents and the source's own parents.",
+     "Appeared in 30 of 30 block-bootstrap resamples.",
+     "The source value 1 step(s) earlier helps predict the target: temporal precedence.",
+     "Domain knowledge: the source is a plant input, consistent with it being a cause."
+    ]
+   },
+   {
+    "id": "coolant_temp_c->motor_temp_c",
+    "source": "coolant_temp_c",
+    "target": "motor_temp_c",
+    "direction": "directed",
+    "lag": 2,
+    "contemporaneous": false,
+    "sign": "+",
+    "weight": 0.1042,
+    "confidence": 0.967,
+    "status": "supported",
+    "style": "solid",
+    "on_root_path": true,
+    "evidence": [
+     "Partial correlation +0.10 at lag 2 (p=0.00017) after conditioning on the target's other parents and the source's own parents.",
+     "Appeared in 29 of 30 block-bootstrap resamples.",
+     "The source value 2 step(s) earlier helps predict the target: temporal precedence."
+    ]
+   },
+   {
+    "id": "coolant_flow_lpm->coolant_temp_c",
+    "source": "coolant_flow_lpm",
+    "target": "coolant_temp_c",
+    "direction": "directed",
+    "lag": 1,
+    "contemporaneous": false,
+    "sign": "-",
+    "weight": 0.3061,
+    "confidence": 0.9,
+    "status": "supported",
+    "style": "solid",
+    "on_root_path": true,
+    "evidence": [
+     "Partial correlation -0.31 at lag 1 (p=1.6e-30) after conditioning on the target's other parents and the source's own parents.",
+     "Appeared in 27 of 30 block-bootstrap resamples.",
+     "The source value 1 step(s) earlier helps predict the target: temporal precedence."
+    ]
+   },
+   {
+    "id": "motor_rpm->power_kw",
+    "source": "motor_rpm",
+    "target": "power_kw",
+    "direction": "directed",
+    "lag": 1,
+    "contemporaneous": false,
+    "sign": "+",
+    "weight": 0.1132,
+    "confidence": 0.867,
+    "status": "supported",
+    "style": "solid",
+    "on_root_path": false,
+    "evidence": [
+     "Partial correlation +0.11 at lag 1 (p=3.9e-05) after conditioning on the target's other parents and the source's own parents.",
+     "Appeared in 26 of 30 block-bootstrap resamples.",
+     "The source value 1 step(s) earlier helps predict the target: temporal precedence."
+    ]
+   }
+  ],
+  "filters": {
+   "min_confidence": 0.0,
+   "status": null,
+   "variables": null,
+   "only_anomalous": false,
+   "include_contemporaneous": true,
+   "max_lag": null
+  },
+  "selected_incident": "incident_1",
+  "legend": {
+   "solid": "supported edge (stable under resampling)",
+   "dashed": "tentative edge (less stable; treat with caution)",
+   "dotted": "undirected same-time link (cannot be oriented from time order)",
+   "root_cause": "hypothesised root cause (ranked, not proven)",
+   "downstream_impact": "downstream of a hypothesised root cause in the discovered graph",
+   "explained_effect": "anomalous, but consistent with what its discovered causes predict"
+  },
+  "n_edges_total": 8,
+  "n_edges_shown": 8
+ },
+ "anomaly_monitoring": {
+  "statistics": {
+   "run_id": "run_bde0e4d079a9",
+   "total": 31,
+   "by_severity": {
+    "LOW": 0,
+    "MEDIUM": 14,
+    "HIGH": 8,
+    "CRITICAL": 9
+   },
+   "by_method": [
+    {
+     "method": "robust_z",
+     "n_anomalies": 14,
+     "by_severity": {
+      "LOW": 0,
+      "MEDIUM": 5,
+      "HIGH": 2,
+      "CRITICAL": 7
+     },
+     "total_anomalous_steps": 3681
+    },
+    {
+     "method": "cusum",
+     "n_anomalies": 14,
+     "by_severity": {
+      "LOW": 0,
+      "MEDIUM": 9,
+      "HIGH": 5,
+      "CRITICAL": 0
+     },
+     "total_anomalous_steps": 3707
+    },
+    {
+     "method": "mahalanobis",
+     "n_anomalies": 3,
+     "by_severity": {
+      "LOW": 0,
+      "MEDIUM": 0,
+      "HIGH": 1,
+      "CRITICAL": 2
+     },
+     "total_anomalous_steps": 869
+    }
+   ],
+   "by_variable": {
+    "coolant_temp_c": 4,
+    "coolant_flow_lpm": 4,
+    "motor_temp_c": 4,
+    "hydraulic_pressure_bar": 4,
+    "conveyor_speed_mps": 4,
+    "production_output_upm": 4,
+    "multivariate": 3,
+    "motor_vibration_mm_s": 2,
+    "power_kw": 2
+   },
+   "by_type": {
+    "drift": 18,
+    "collective": 3,
+    "persistent_deviation": 10
+   },
+   "first_detected_at": "2026-01-01T07:29:00",
+   "last_detected_at": "2026-01-04T05:40:00",
+   "mean_duration_steps": 266.35483870967744
+  },
+  "top_anomalies": [
+   {
+    "id": 15,
+    "method": "mahalanobis",
+    "variable": "multivariate",
+    "anomaly_type": "collective",
+    "direction": "mixed",
+    "contextual": false,
+    "detected_at": "2026-01-04T00:14:00",
+    "onset_at": "2026-01-04T00:03:00",
+    "end_at": "2026-01-04T08:27:00",
+    "peak_at": "2026-01-04T05:22:00",
+    "duration_steps": 505,
+    "observed_value": null,
+    "expected_value": null,
+    "unit": "",
+    "score": 78.7134,
+    "threshold": 9.8207,
+    "severity": "CRITICAL",
+    "severity_basis": "peak evidence is 8.0x the alarm threshold (mahalanobis distance vs threshold)",
+    "explanation": "Multiple sensor variables became abnormal together: the joint pattern deviated from normal behaviour (Mahalanobis distance 78.7 vs alarm threshold 9.8) for 505 steps. Largest deviations (robust z): coolant temperature (+25.4), coolant flow rate (-22.1), motor winding temperature (temperature sensor) (+22.0). Co-occurrence only; this is not a causal statement.",
+    "related_variables": [
+     "coolant_temp_c",
+     "coolant_flow_lpm",
+     "motor_temp_c"
+    ],
+    "related_features": {
+     "z:coolant_temp_c": 25.413,
+     "z:coolant_flow_lpm": -22.109,
+     "z:motor_temp_c": 21.991
+    }
+   },
+   {
+    "id": 8,
+    "method": "mahalanobis",
+    "variable": "multivariate",
+    "anomaly_type": "collective",
+    "direction": "mixed",
+    "contextual": false,
+    "detected_at": "2026-01-02T00:08:00",
+    "onset_at": "2026-01-01T23:57:00",
+    "end_at": "2026-01-02T03:59:00",
+    "peak_at": "2026-01-02T03:59:00",
+    "duration_steps": 243,
+    "observed_value": null,
+    "expected_value": null,
+    "unit": "",
+    "score": 50.0008,
+    "threshold": 9.8207,
+    "severity": "CRITICAL",
+    "severity_basis": "peak evidence is 5.1x the alarm threshold; escalated one level because it lasted 243 steps (>= 60) (mahalanobis distance vs threshold)",
+    "explanation": "Multiple sensor variables became abnormal together: the joint pattern deviated from normal behaviour (Mahalanobis distance 50.0 vs alarm threshold 9.8) for 243 steps. Largest deviations (robust z): hydraulic line pressure (pressure sensor) (-20.9), conveyor belt speed (-18.4), production output (-15.4). Co-occurrence only; this is not a causal statement.",
+    "related_variables": [
+     "hydraulic_pressure_bar",
+     "conveyor_speed_mps",
+     "production_output_upm"
+    ],
+    "related_features": {
+     "z:hydraulic_pressure_bar": -20.918,
+     "z:conveyor_speed_mps": -18.376,
+     "z:production_output_upm": -15.447
+    }
+   },
+   {
+    "id": 16,
+    "method": "robust_z",
+    "variable": "coolant_temp_c",
+    "anomaly_type": "drift",
+    "direction": "above",
+    "contextual": false,
+    "detected_at": "2026-01-04T00:29:00",
+    "onset_at": "2026-01-04T00:19:00",
+    "end_at": "2026-01-04T08:27:00",
+    "peak_at": "2026-01-04T03:42:00",
+    "duration_steps": 489,
+    "observed_value": 38.4132,
+    "expected_value": 27.5725,
+    "unit": "\u00b0C",
+    "score": 32.8278,
+    "threshold": 4.0,
+    "severity": "CRITICAL",
+    "severity_basis": "peak evidence is 8.2x the alarm threshold (|residual z| 32.8 vs 4)",
+    "explanation": "Coolant temperature showed a gradual drift above its expected value of 27.6 \u00b0C under the current operating conditions: the deviation grew from 2.3 to 32.8 robust standard deviations over 489 steps (~489 min). The value is outside the range seen during baseline operation (26.1 \u00b0C to 28.6 \u00b0C). The 60-step rolling baseline was 28.1 \u00b0C. Abnormal at the same time: conveyor belt speed, coolant flow rate, hydraulic line pressure (pressure sensor), motor winding temperature (temperature sensor), motor vibration rms velocity (vibration sensor), electrical power consumption (power monitor), production output (co-occurrence only; this is not a causal statement).",
+    "related_variables": [
+     "conveyor_speed_mps",
+     "coolant_flow_lpm",
+     "hydraulic_pressure_bar",
+     "motor_temp_c",
+     "motor_vibration_mm_s",
+     "power_kw",
+     "production_output_upm"
+    ],
+    "related_features": {
+     "coolant_temp_c__roll_mean_10": 37.9542,
+     "coolant_temp_c__roc_1": 0.158,
+     "health__cooling": 0.4778,
+     "health__hydraulic": 1.0687,
+     "health__bearing": 0.5915,
+     "health__thermal": 0.023
+    }
+   }
+  ]
+ },
+ "what_if": {
+  "available": true,
+  "reason": null,
+  "controllable": [
+   {
+    "variable": "load_setpoint_pct",
+    "current_value": 85.4805,
+    "min": 20.0,
+    "max": 100.0
+   },
+   {
+    "variable": "coolant_flow_lpm",
+    "current_value": 24.5882,
+    "min": 10.0,
+    "max": 70.0
+   },
+   {
+    "variable": "hydraulic_pressure_bar",
+    "current_value": 198.628,
+    "min": 100.0,
+    "max": 200.0
+   }
+  ],
+  "targets": [
+   "coolant_flow_lpm",
+   "coolant_temp_c",
+   "motor_temp_c"
+  ],
+  "how_to_run": "POST /api/v1/causal-runs/{run_id}/scenarios with interventions, then POST /api/v1/scenarios/{scenario_id}/what-if; POST /api/v1/causal-runs/{run_id}/comparisons compares several scenarios."
+ },
+ "optimization": {
+  "computed": true,
+  "reason": null,
+  "status": "optimal",
+  "selected_interventions": [
+   {
+    "variable": "coolant_flow_lpm",
+    "unit": "L/min",
+    "role": "controllable",
+    "type": "set",
+    "current_value": 24.5882,
+    "proposed_value": 36.2882,
+    "change": 11.7,
+    "direction": "increase",
+    "allowed_range": [
+     10.0,
+     70.0
+    ],
+    "start_step": 0,
+    "ramp_steps": 0,
+    "cost": 4.9,
+    "cost_label": "synthetic effort points (illustrative, not real cost data)",
+    "hypothetical": false,
+    "safety_constraints": [
+     "operating range [10, 70] L/min",
+     "single move <= 60% of range",
+     "illustrative constraints"
+    ],
+    "expected_effects": [
+     {
+      "variable": "coolant_temp_c",
+      "path": [
+       "coolant_flow_lpm",
+       "coolant_temp_c"
+      ],
+      "lags": [
+       1
+      ],
+      "sign": "decrease"
+     },
+     {
+      "variable": "motor_temp_c",
+      "path": [
+       "coolant_flow_lpm",
+       "coolant_temp_c",
+       "motor_temp_c"
+      ],
+      "lags": [
+       1,
+       2
+      ],
+      "sign": "decrease"
+     }
+    ],
+    "note": null
+   }
+  ],
+  "cost": 4.9,
+  "target_probability": 1.0,
+  "infeasibility": [],
+  "n_evaluated": 783,
+  "recommendation_reliability": {
+   "overall": "high",
+   "limiting_component": "data_quality",
+   "run": {
+    "incident_id": "incident_1",
+    "overall": "high",
+    "limiting_component": "data_quality",
+    "components": {
+     "data_quality": {
+      "component": "data_quality",
+      "level": "high",
+      "score": 0.833,
+      "signals": [
+       {
+        "name": "min_sensor_reliability",
+        "value": 0.9953,
+        "score": 0.976,
+        "basis": "1 - share of rows with frozen/missing/spike problems; worst involved sensor"
+       },
+       {
+        "name": "max_missing_fraction",
+        "value": 0.9953,
+        "score": 0.953,
+        "basis": "1 - largest raw missing share among involved sensors"
+       },
+       {
+        "name": "history_rows",
+        "value": 1336.0,
+        "score": 0.621,
+        "basis": "clean baseline rows used for discovery"
+       }
+      ],
+      "caps": [],
+      "warnings": [],
+      "insufficient_evidence": false,
+      "covers": "Whether the involved readings can be taken at face value."
+     },
+     "anomaly_detection": {
+      "component": "anomaly_detection",
+      "level": "high",
+      "score": 0.904,
+      "signals": [
+       {
+        "name": "detector_agreement",
+        "value": 1.0,
+        "score": 1.0,
+        "basis": "3 of 3 detection methods alarmed on this incident"
+       },
+       {
+        "name": "excess_over_threshold",
+        "value": 3.0,
+        "score": 0.667,
+        "basis": "peak score / alarm threshold"
+       },
+       {
+        "name": "persistence_steps",
+        "value": 121.0,
+        "score": 1.0,
+        "basis": "longest alarm episode (steps)"
+       },
+       {
+        "name": "calibration_exceedance_ratio",
+        "value": 0.0,
+        "score": 1.0,
+        "basis": "held-out normal rows: observed share of |z|>3 divided by the Gaussian expectation (0.27 %)"
+       }
+      ],
+      "caps": [],
+      "warnings": [],
+      "insufficient_evidence": false,
+      "covers": "Whether the anomaly signal itself is trustworthy (not whether the cause is right)."
+     },
+     "causal_structure": {
+      "component": "causal_structure",
+      "level": "high",
+      "score": 0.909,
+      "signals": [
+       {
+        "name": "min_edge_bootstrap_frequency",
+        "value": 0.9,
+        "score": 1.0,
+        "basis": "least stable edge among the incident variables"
+       },
+       {
+        "name": "mean_edge_bootstrap_frequency",
+        "value": 0.9335,
+        "score": 0.963,
+        "basis": "mean bootstrap frequency of those edges"
+       },
+       {
+        "name": "supported_share",
+        "value": 1.0,
+        "score": 1.0,
+        "basis": "share of edges marked supported (not tentative)"
+       },
+       {
+        "name": "directed_share",
+        "value": 1.0,
+        "score": 1.0,
+        "basis": "share with a resolved direction"
+       },
+       {
+        "name": "mean_lag_stability",
+        "value": 0.7215,
+        "score": 0.643,
+        "basis": "bootstrap frequency of the same lag"
+       }
+      ],
+      "caps": [],
+      "warnings": [],
+      "insufficient_evidence": false,
+      "covers": "Stability of the discovered cause-effect links (structure only)."
+     },
+     "root_cause": {
+      "component": "root_cause",
+      "level": "high",
+      "score": 1.0,
+      "signals": [
+       {
+        "name": "score_margin_to_runner_up",
+        "value": 1.0,
+        "score": 1.0,
+        "basis": "(top - second) / top hypothesis score"
+       },
+       {
+        "name": "phase4_hypothesis_confidence",
+        "value": 0.954,
+        "score": 1.0,
+        "basis": "confidence reported by the root-cause ranking"
+       },
+       {
+        "name": "temporal_consistency",
+        "value": 1.0,
+        "score": 1.0,
+        "basis": "downstream effects that start after the root onset"
+       },
+       {
+        "name": "mechanism_shift_z",
+        "value": 20.73,
+        "score": 1.0,
+        "basis": "size of the shift of the root variable's own mechanism"
+       },
+       {
+        "name": "incident_explained_share",
+        "value": 1.0,
+        "score": 1.0,
+        "basis": "share of the anomalous variables reached by the hypothesis"
+       }
+      ],
+      "caps": [],
+      "warnings": [
+       "Root causes and effects are hypotheses consistent with the data under the causal assumptions (no hidden confounders, approximately linear and stable mechanisms). They are not proven causation."
+      ],
+      "insufficient_evidence": false,
+      "covers": "Confidence that the top-ranked variable is the origin (a hypothesis, not a proof)."
+     }
+    },
+    "warnings": [
+     "Root causes and effects are hypotheses consistent with the data under the causal assumptions (no hidden confounders, approximately linear and stable mechanisms). They are not proven causation."
+    ],
+    "causal_statement": "Root causes and effects are hypotheses consistent with the data under the causal assumptions (no hidden confounders, approximately linear and stable mechanisms). They are not proven causation.",
+    "method_note": "Evidence index from measured signals; weakest-link combination. Not a probability; see the calibration evaluation for how levels relate to observed success."
+   },
+   "intervention_prediction": {
+    "component": "intervention_prediction",
+    "level": "high",
+    "score": 0.911,
+    "signals": [
+     {
+      "name": "decision_certainty",
+      "value": 1.0,
+      "score": 1.0,
+      "basis": "|2p-1| with p = share of bootstrap models in which the targets are met (0 = coin flip)"
+     },
+     {
+      "name": "extrapolation_vs_no_action",
+      "value": 0.481,
+      "score": 1.0,
+      "basis": "distance of simulated states from the training data, relative to the no-action forecast (<=1: the option moves towards the data; a fault state itself is usually outside the normal training range)"
+     },
+     {
+      "name": "backtest_skill",
+      "value": 0.313,
+      "score": 0.626,
+      "basis": "1 - MAE(model)/MAE(persistence) over 4 quiet anchors"
+     },
+     {
+      "name": "tentative_edge_share",
+      "value": 1.0,
+      "score": 1.0,
+      "basis": "share of model edges that are 'supported'"
+     },
+     {
+      "name": "effect_direction_consistent",
+      "value": 1.0,
+      "score": 1.0,
+      "basis": "targets whose end deviation is lower than in the no-action forecast"
+     }
+    ],
+    "caps": [],
+    "warnings": [
+     "Simulated states lie outside the normal training range (expected while the system is in a fault state); treat the numbers as extrapolation."
+    ],
+    "insufficient_evidence": false,
+    "covers": "Parameter uncertainty and fit quality of the structural simulation; not hidden confounders or model misspecification."
+   },
+   "optimization": {
+    "component": "optimization",
+    "level": "high",
+    "score": 1.0,
+    "signals": [
+     {
+      "name": "status",
+      "value": 1.0,
+      "score": 1.0,
+      "basis": "optimizer status 'optimal'"
+     },
+     {
+      "name": "robust_probability",
+      "value": 1.0,
+      "score": 1.0,
+      "basis": "share of bootstrap models in which the selected option meets the target"
+     }
+    ],
+    "caps": [],
+    "warnings": [],
+    "insufficient_evidence": false,
+    "covers": "Whether the selected option is robustly the smallest effective one under the model."
+   },
+   "backtest": {
+    "n_anchors": 4,
+    "horizon": 30,
+    "model_mae_z": 1.085,
+    "persistence_mae_z": 1.58,
+    "skill": 0.313,
+    "note": "In-sample structure check (coefficients fitted on these rows; states use only earlier data). MAE in units of the equation residual sigma."
+   },
+   "warnings": [
+    "Root causes and effects are hypotheses consistent with the data under the causal assumptions (no hidden confounders, approximately linear and stable mechanisms). They are not proven causation.",
+    "Simulated states lie outside the normal training range (expected while the system is in a fault state); treat the numbers as extrapolation."
+   ],
+   "causal_statement": "Root causes and effects are hypotheses consistent with the data under the causal assumptions (no hidden confounders, approximately linear and stable mechanisms). They are not proven causation."
+  }
+ },
+ "explanation": {
+  "root_cause_hypotheses": [
+   {
+    "rank": 1,
+    "root_variable": "coolant_flow_lpm",
+    "label": "Coolant flow rate",
+    "score": 1.0,
+    "confidence": 0.954,
+    "components": {
+     "mechanism_shift": 1.0,
+     "onset_precedence": 1.0,
+     "downstream_coverage": 1.0
+    },
+    "mechanism_shift_z": -20.73,
+    "onset_at": "2026-01-01T07:18:00",
+    "supporting_anomalies": [
+     {
+      "id": 3,
+      "method": "robust_z",
+      "variable": "coolant_flow_lpm",
+      "anomaly_type": "persistent_deviation",
+      "severity": "HIGH",
+      "onset_at": "2026-01-01T07:18:00",
+      "end_at": "2026-01-01T09:09:00"
+     },
+     {
+      "id": 4,
+      "method": "cusum",
+      "variable": "coolant_flow_lpm",
+      "anomaly_type": "persistent_deviation",
+      "severity": "MEDIUM",
+      "onset_at": "2026-01-01T07:18:00",
+      "end_at": "2026-01-01T09:09:00"
+     }
+    ],
+    "downstream": [
+     {
+      "variable": "coolant_temp_c",
+      "path": [
+       "coolant_flow_lpm",
+       "coolant_temp_c"
+      ],
+      "total_lag_steps": 1,
+      "path_confidence": 0.9,
+      "onset_at": "2026-01-01T07:17:00",
+      "onset_lag_steps": -1,
+      "temporally_consistent": true
+     },
+     {
+      "variable": "motor_temp_c",
+      "path": [
+       "coolant_flow_lpm",
+       "coolant_temp_c",
+       "motor_temp_c"
+      ],
+      "total_lag_steps": 3,
+      "path_confidence": 0.87,
+      "onset_at": "2026-01-01T07:33:00",
+      "onset_lag_steps": 15,
+      "temporally_consistent": true
+     }
+    ],
+    "temporal_evidence": [
+     "coolant_flow_lpm began deviating at 2026-01-01T07:18:00.",
+     "coolant_temp_c began -1 steps relative to coolant_flow_lpm (graph path implies about +1 steps): consistent with coolant_flow_lpm acting first.",
+     "motor_temp_c began +15 steps relative to coolant_flow_lpm (graph path implies about +3 steps): consistent with coolant_flow_lpm acting first."
+    ],
+    "graph_evidence": [
+     "coolant_flow_lpm -> coolant_temp_c (lag 1, confidence 0.90, supported)",
+     "coolant_flow_lpm -> coolant_temp_c (lag 1, confidence 0.90, supported)",
+     "coolant_temp_c -> motor_temp_c (lag 2, confidence 0.97, supported)"
+    ],
+    "explanation": "Coolant flow rate is hypothesised as a root cause (score 1.00, confidence 0.95). During the incident it was 20.7 robust SD below what its discovered causes predict; 2 of the other 2 anomalous variables are downstream of it in the discovered graph. This is consistent with, not proof of, a causal role.",
+    "alternatives": [],
+    "uncertainty": []
+   }
+  ],
+  "reliability": {
+   "incident_id": "incident_1",
+   "overall": "high",
+   "limiting_component": "data_quality",
+   "components": {
+    "data_quality": {
+     "component": "data_quality",
+     "level": "high",
+     "score": 0.833,
+     "signals": [
+      {
+       "name": "min_sensor_reliability",
+       "value": 0.9953,
+       "score": 0.976,
+       "basis": "1 - share of rows with frozen/missing/spike problems; worst involved sensor"
+      },
+      {
+       "name": "max_missing_fraction",
+       "value": 0.9953,
+       "score": 0.953,
+       "basis": "1 - largest raw missing share among involved sensors"
+      },
+      {
+       "name": "history_rows",
+       "value": 1336.0,
+       "score": 0.621,
+       "basis": "clean baseline rows used for discovery"
+      }
+     ],
+     "caps": [],
+     "warnings": [],
+     "insufficient_evidence": false,
+     "covers": "Whether the involved readings can be taken at face value."
+    },
+    "anomaly_detection": {
+     "component": "anomaly_detection",
+     "level": "high",
+     "score": 0.904,
+     "signals": [
+      {
+       "name": "detector_agreement",
+       "value": 1.0,
+       "score": 1.0,
+       "basis": "3 of 3 detection methods alarmed on this incident"
+      },
+      {
+       "name": "excess_over_threshold",
+       "value": 3.0,
+       "score": 0.667,
+       "basis": "peak score / alarm threshold"
+      },
+      {
+       "name": "persistence_steps",
+       "value": 121.0,
+       "score": 1.0,
+       "basis": "longest alarm episode (steps)"
+      },
+      {
+       "name": "calibration_exceedance_ratio",
+       "value": 0.0,
+       "score": 1.0,
+       "basis": "held-out normal rows: observed share of |z|>3 divided by the Gaussian expectation (0.27 %)"
+      }
+     ],
+     "caps": [],
+     "warnings": [],
+     "insufficient_evidence": false,
+     "covers": "Whether the anomaly signal itself is trustworthy (not whether the cause is right)."
+    },
+    "causal_structure": {
+     "component": "causal_structure",
+     "level": "high",
+     "score": 0.909,
+     "signals": [
+      {
+       "name": "min_edge_bootstrap_frequency",
+       "value": 0.9,
+       "score": 1.0,
+       "basis": "least stable edge among the incident variables"
+      },
+      {
+       "name": "mean_edge_bootstrap_frequency",
+       "value": 0.9335,
+       "score": 0.963,
+       "basis": "mean bootstrap frequency of those edges"
+      },
+      {
+       "name": "supported_share",
+       "value": 1.0,
+       "score": 1.0,
+       "basis": "share of edges marked supported (not tentative)"
+      },
+      {
+       "name": "directed_share",
+       "value": 1.0,
+       "score": 1.0,
+       "basis": "share with a resolved direction"
+      },
+      {
+       "name": "mean_lag_stability",
+       "value": 0.7215,
+       "score": 0.643,
+       "basis": "bootstrap frequency of the same lag"
+      }
+     ],
+     "caps": [],
+     "warnings": [],
+     "insufficient_evidence": false,
+     "covers": "Stability of the discovered cause-effect links (structure only)."
+    },
+    "root_cause": {
+     "component": "root_cause",
+     "level": "high",
+     "score": 1.0,
+     "signals": [
+      {
+       "name": "score_margin_to_runner_up",
+       "value": 1.0,
+       "score": 1.0,
+       "basis": "(top - second) / top hypothesis score"
+      },
+      {
+       "name": "phase4_hypothesis_confidence",
+       "value": 0.954,
+       "score": 1.0,
+       "basis": "confidence reported by the root-cause ranking"
+      },
+      {
+       "name": "temporal_consistency",
+       "value": 1.0,
+       "score": 1.0,
+       "basis": "downstream effects that start after the root onset"
+      },
+      {
+       "name": "mechanism_shift_z",
+       "value": 20.73,
+       "score": 1.0,
+       "basis": "size of the shift of the root variable's own mechanism"
+      },
+      {
+       "name": "incident_explained_share",
+       "value": 1.0,
+       "score": 1.0,
+       "basis": "share of the anomalous variables reached by the hypothesis"
+      }
+     ],
+     "caps": [],
+     "warnings": [
+      "Root causes and effects are hypotheses consistent with the data under the causal assumptions (no hidden confounders, approximately linear and stable mechanisms). They are not proven causation."
+     ],
+     "insufficient_evidence": false,
+     "covers": "Confidence that the top-ranked variable is the origin (a hypothesis, not a proof)."
+    }
+   },
+   "warnings": [
+    "Root causes and effects are hypotheses consistent with the data under the causal assumptions (no hidden confounders, approximately linear and stable mechanisms). They are not proven causation."
+   ],
+   "causal_statement": "Root causes and effects are hypotheses consistent with the data under the causal assumptions (no hidden confounders, approximately linear and stable mechanisms). They are not proven causation.",
+   "method_note": "Evidence index from measured signals; weakest-link combination. Not a probability; see the calibration evaluation for how levels relate to observed success."
+  },
+  "sensor_warnings": [
+   "coolant_flow_lpm: ingestion replaced 1 spike(s) before analysis; they are not visible in the cleaned data.",
+   "hydraulic_pressure_bar: ingestion replaced 2 spike(s) before analysis; they are not visible in the cleaned data.",
+   "conveyor_speed_mps: ingestion replaced 3 spike(s) before analysis; they are not visible in the cleaned data.",
+   "production_output_upm: ingestion replaced 2 spike(s) before analysis; they are not visible in the cleaned data.",
+   "motor_temp_c: drift of +5.6 sigma with no reliable downstream variable: it cannot be told apart from a biased or drifting sensor with this data. Confirm with an independent measurement.",
+   "motor_temp_c: drift of +17.5 sigma with no reliable downstream variable: it cannot be told apart from a biased or drifting sensor with this data. Confirm with an independent measurement.",
+   "motor_vibration_mm_s: drift of +20.3 sigma with no reliable downstream variable: it cannot be told apart from a biased or drifting sensor with this data. Confirm with an independent measurement.",
+   "power_kw: level shift of +4.2 sigma with no reliable downstream variable: it cannot be told apart from a biased or drifting sensor with this data. Confirm with an independent measurement.",
+   "production_output_upm: drift of -15.1 sigma with no reliable downstream variable: it cannot be told apart from a biased or drifting sensor with this data. Confirm with an independent measurement.",
+   "production_output_upm: level shift of -4.2 sigma with no reliable downstream variable: it cannot be told apart from a biased or drifting sensor with this data. Confirm with an independent measurement."
+  ],
+  "optimization_explanation": {
+   "summary": [
+    "Selected the cheapest safe option that meets every target: coolant_flow_lpm 24.5882 -> 36.2882 L/min.",
+    "Expected: cost 4.9 synthetic effort points (illustrative, not real cost data), disruption 0.0%, residual risk 0.00."
+   ],
+   "why_selected": [
+    "Objective J = 0.490 (cost 0.490 + disruption 0.000 + risk 0.000); weights cost/disruption/risk = 1/3/5.",
+    "Smallest effective move: coolant_flow_lpm increase by 11.7 is the point-model minimum (10.8 fails); selected 11.7 adds a robustness margin of 0.",
+    "Moves below the point-model minimum do not bring every target within the threshold; the selected move adds a margin so that at least 80% of the bootstrap models meet the target.",
+    "3 other feasible option(s) have a higher objective (best: coolant_flow_lpm 24.5882->40.0168 + hydraulic_pressure_bar 198.628->198.824, J 0.721)."
+   ],
+   "why_not_alternatives": [
+    "load_setpoint_pct (increase): load_setpoint_pct increase: best reachable worst-target |z| = 9.2 (target 3).",
+    "load_setpoint_pct (decrease): load_setpoint_pct decrease: best reachable worst-target |z| = 9.2 (target 3).",
+    "coolant_flow_lpm (decrease): coolant_flow_lpm decrease: best reachable worst-target |z| = 9.9 (target 3).",
+    "hydraulic_pressure_bar (increase): hydraulic_pressure_bar increase: best reachable worst-target |z| = 9.2 (target 3).",
+    "hydraulic_pressure_bar (decrease): hydraulic_pressure_bar decrease: best reachable worst-target |z| = 9.2 (target 3).",
+    "load_setpoint_pct + coolant_flow_lpm (increase/decrease): Raising load while cutting cooling would overheat the motor (illustrative rule)."
+   ],
+   "causal_edges_used": [
+    "coolant_flow_lpm -> coolant_temp_c (lag 1, supported, conf 0.90)",
+    "coolant_temp_c -> motor_temp_c (lag 2, supported, conf 0.97)"
+   ],
+   "expected_improvement": [
+    "coolant_flow_lpm: excess deviation 7.8 without action -> 2.0 (band 2.0 to 2.0); severity LOW -> LOW.",
+    "coolant_temp_c: excess deviation 9.2 without action -> 2.7 (band 1.5 to 2.8); severity MEDIUM -> LOW.",
+    "motor_temp_c: excess deviation 5.5 without action -> 0.2 (band -2.3 to 0.0); severity LOW -> LOW."
+   ],
+   "constraints": [
+    "coolant_flow_lpm: allowed range 10-70, single move <= 60% of the range.",
+    "At most 3 simultaneous interventions; predicted-state limits: motor_temp_c <=95.0, motor_vibration_mm_s <=7.0, coolant_temp_c <=60.0, hydraulic_pressure_bar <=220.0>=60.0 (illustrative)."
+   ],
+   "uncertainty": [
+    "Confidence: medium (score 0.80). 100% of bootstrap models agree the intervention lowers the worst target deviation; target met in 100% of bootstrap models; simulated states leave the training range (distance ratio 4.82); extrapolation.",
+    "The target is met in 100% of parameter bootstrap models.",
+    "Some simulated states lie outside the range the model was trained on: treat the numbers as extrapolation."
+   ],
+   "limitations": [
+    "The structural model is linear and lagged, estimated from observational data; it is only trustworthy near operating conditions seen in the data.",
+    "Hidden fault effects are estimated from the last observations and assumed to persist unchanged over the horizon (they can grow or heal).",
+    "Simulation is noise-free and holds plant inputs (load, ambient) at their current level unless intervened on.",
+    "Confidence bands cover parameter uncertainty (bootstrap) only - not wrong structure, hidden confounders or unmodelled dynamics.",
+    "A move on an actuator whose own mechanism is faulty is read as restoring that variable (repair / bypass); whether that is physically possible is outside the model.",
+    "Anomaly scores are Phase 3 deviation scores measured against what is normal for the operating conditions at the anchor; they are not failure probabilities.",
+    "Costs, operating ranges, safety limits and incompatibility rules are illustrative, configurable placeholders - not plant data."
+   ],
+   "disclaimer": "These are model-based estimates, not guarantees. Validate with the plant's engineers before acting."
+  },
+  "causal_statement": "Root causes and effects are hypotheses consistent with the data under the causal assumptions (no hidden confounders, approximately linear and stable mechanisms). They are not proven causation.",
+  "limitations": [
+   "A shift or drift in a variable with no reliable downstream variable cannot be classified as physical or sensor-related from this data; an independent measurement is needed.",
+   "Propagation evidence depends on the discovered graph: missing or weak edges make a physical shift look like a sensor fault.",
+   "Frozen detection assumes variables that normally change every step; forward-filled gaps look like frozen sensors.",
+   "Thresholds are conventions, not calibrated error rates.",
+   "The structural model is linear and lagged, estimated from observational data; it is only trustworthy near operating conditions seen in the data.",
+   "Hidden fault effects are estimated from the last observations and assumed to persist unchanged over the horizon (they can grow or heal).",
+   "Simulation is noise-free and holds plant inputs (load, ambient) at their current level unless intervened on.",
+   "Confidence bands cover parameter uncertainty (bootstrap) only - not wrong structure, hidden confounders or unmodelled dynamics.",
+   "A move on an actuator whose own mechanism is faulty is read as restoring that variable (repair / bypass); whether that is physically possible is outside the model.",
+   "Anomaly scores are Phase 3 deviation scores measured against what is normal for the operating conditions at the anchor; they are not failure probabilities.",
+   "Costs, operating ranges, safety limits and incompatibility rules are illustrative, configurable placeholders - not plant data."
+  ]
+ },
+ "notes": [
+  "Confidence levels are evidence indices, not probabilities; see evaluation/comparison_report.md for how they related to outcomes.",
+  "Optimization is computed only when include_optimization=true (first call about 2-3 s on 10,000 rows, then cached).",
+  "All data here is synthetic unless you supplied your own dataset."
+ ]
+}

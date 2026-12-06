@@ -1,0 +1,964 @@
+{
+ "seed": 74747,
+ "condition": "noise_high",
+ "n_steps": 10000,
+ "n_clean_rows": 10000,
+ "n_injections": 0,
+ "anomaly": {
+  "robust_z": {
+   "method": "robust_z",
+   "tp": 2653,
+   "fp": 7,
+   "fn": 97,
+   "tn": 6413,
+   "precision": 0.9973684210526316,
+   "recall": 0.9647272727272728,
+   "f1": 0.9807763401109058,
+   "false_positive_rate": 0.0010903426791277258,
+   "episodes": 5,
+   "episodes_detected": 5,
+   "episode_recall": 1.0,
+   "mean_latency_steps": 16.4,
+   "median_latency_steps": 9.0,
+   "false_alarm_episodes": 3,
+   "alarm_rate_maintenance": 0.0,
+   "alarm_rate_transition": 0.13333333333333333
+  },
+  "cusum": {
+   "method": "cusum",
+   "tp": 2674,
+   "fp": 0,
+   "fn": 76,
+   "tn": 6420,
+   "precision": 1.0,
+   "recall": 0.9723636363636363,
+   "f1": 0.9859882005899705,
+   "false_positive_rate": 0.0,
+   "episodes": 5,
+   "episodes_detected": 5,
+   "episode_recall": 1.0,
+   "mean_latency_steps": 11.6,
+   "median_latency_steps": 4.0,
+   "false_alarm_episodes": 0,
+   "alarm_rate_maintenance": 0.0,
+   "alarm_rate_transition": 0.14
+  },
+  "mahalanobis": {
+   "method": "mahalanobis",
+   "tp": 2636,
+   "fp": 5,
+   "fn": 114,
+   "tn": 6415,
+   "precision": 0.9981067777357062,
+   "recall": 0.9585454545454546,
+   "f1": 0.9779261732517158,
+   "false_positive_rate": 0.000778816199376947,
+   "episodes": 5,
+   "episodes_detected": 5,
+   "episode_recall": 1.0,
+   "mean_latency_steps": 15.8,
+   "median_latency_steps": 9.0,
+   "false_alarm_episodes": 1,
+   "alarm_rate_maintenance": 0.0,
+   "alarm_rate_transition": 0.21333333333333335
+  },
+  "ensemble": {
+   "method": "ensemble",
+   "tp": 2655,
+   "fp": 0,
+   "fn": 95,
+   "tn": 6420,
+   "precision": 1.0,
+   "recall": 0.9654545454545455,
+   "f1": 0.9824236817761333,
+   "false_positive_rate": 0.0,
+   "episodes": 5,
+   "episodes_detected": 5,
+   "episode_recall": 1.0,
+   "mean_latency_steps": 11.2,
+   "median_latency_steps": 3.0,
+   "false_alarm_episodes": 0,
+   "alarm_rate_maintenance": 0.0,
+   "alarm_rate_transition": 0.21333333333333335
+  },
+  "threshold_3sigma (baseline)": {
+   "method": "threshold_3sigma (baseline)",
+   "tp": 2750,
+   "fp": 5573,
+   "fn": 0,
+   "tn": 847,
+   "precision": 0.3304097080379671,
+   "recall": 1.0,
+   "f1": 0.4967036936692857,
+   "false_positive_rate": 0.8680685358255452,
+   "episodes": 5,
+   "episodes_detected": 5,
+   "episode_recall": 1.0,
+   "mean_latency_steps": 0.0,
+   "median_latency_steps": 0.0,
+   "false_alarm_episodes": 86,
+   "alarm_rate_maintenance": 1.0,
+   "alarm_rate_transition": 0.96
+  }
+ },
+ "anomaly_per_scenario": {
+  "ensemble": [
+   {
+    "scenario": "bearing_degradation",
+    "abnormal_rows": 645,
+    "detected_rows": 630,
+    "recall": 0.9767441860465116,
+    "episodes": 1,
+    "episodes_detected": 1,
+    "mean_latency_steps": 0.0,
+    "mean_latency_seconds": 0.0
+   },
+   {
+    "scenario": "cooling_degradation",
+    "abnormal_rows": 469,
+    "detected_rows": 460,
+    "recall": 0.9808102345415778,
+    "episodes": 1,
+    "episodes_detected": 1,
+    "mean_latency_steps": 9.0,
+    "mean_latency_seconds": 540.0
+   },
+   {
+    "scenario": "hydraulic_pressure_loss",
+    "abnormal_rows": 382,
+    "detected_rows": 338,
+    "recall": 0.8848167539267016,
+    "episodes": 1,
+    "episodes_detected": 1,
+    "mean_latency_steps": 44.0,
+    "mean_latency_seconds": 2640.0
+   },
+   {
+    "scenario": "multi_fault",
+    "abnormal_rows": 965,
+    "detected_rows": 941,
+    "recall": 0.9751295336787564,
+    "episodes": 1,
+    "episodes_detected": 1,
+    "mean_latency_steps": 0.0,
+    "mean_latency_seconds": 0.0
+   },
+   {
+    "scenario": "sensor_malfunction",
+    "abnormal_rows": 289,
+    "detected_rows": 286,
+    "recall": 0.9896193771626297,
+    "episodes": 1,
+    "episodes_detected": 1,
+    "mean_latency_steps": 3.0,
+    "mean_latency_seconds": 180.0
+   }
+  ],
+  "threshold_3sigma (baseline)": [
+   {
+    "scenario": "bearing_degradation",
+    "abnormal_rows": 645,
+    "detected_rows": 645,
+    "recall": 1.0,
+    "episodes": 1,
+    "episodes_detected": 1,
+    "mean_latency_steps": 0.0,
+    "mean_latency_seconds": 0.0
+   },
+   {
+    "scenario": "cooling_degradation",
+    "abnormal_rows": 469,
+    "detected_rows": 469,
+    "recall": 1.0,
+    "episodes": 1,
+    "episodes_detected": 1,
+    "mean_latency_steps": 0.0,
+    "mean_latency_seconds": 0.0
+   },
+   {
+    "scenario": "hydraulic_pressure_loss",
+    "abnormal_rows": 382,
+    "detected_rows": 382,
+    "recall": 1.0,
+    "episodes": 1,
+    "episodes_detected": 1,
+    "mean_latency_steps": 0.0,
+    "mean_latency_seconds": 0.0
+   },
+   {
+    "scenario": "multi_fault",
+    "abnormal_rows": 965,
+    "detected_rows": 965,
+    "recall": 1.0,
+    "episodes": 1,
+    "episodes_detected": 1,
+    "mean_latency_steps": 0.0,
+    "mean_latency_seconds": 0.0
+   },
+   {
+    "scenario": "sensor_malfunction",
+    "abnormal_rows": 289,
+    "detected_rows": 289,
+    "recall": 1.0,
+    "episodes": 1,
+    "episodes_detected": 1,
+    "mean_latency_steps": 0.0,
+    "mean_latency_seconds": 0.0
+   }
+  ]
+ },
+ "causal_graph": [
+  {
+   "method": "pcmci_lite",
+   "n_edges": 10,
+   "n_true_edges": 11,
+   "skeleton_precision": 0.8,
+   "skeleton_recall": 0.727,
+   "skeleton_f1": 0.762,
+   "directed_precision": 0.8,
+   "directed_recall": 0.727,
+   "directed_f1": 0.762,
+   "shd": 5,
+   "direction_accuracy": 1.0,
+   "lag_accuracy": 1.0,
+   "lag_within_one": 1.0
+  },
+  {
+   "method": "pcmci_lite (supported only)",
+   "n_edges": 10,
+   "n_true_edges": 11,
+   "skeleton_precision": 0.8,
+   "skeleton_recall": 0.727,
+   "skeleton_f1": 0.762,
+   "directed_precision": 0.8,
+   "directed_recall": 0.727,
+   "directed_f1": 0.762,
+   "shd": 5,
+   "direction_accuracy": 1.0,
+   "lag_accuracy": 1.0,
+   "lag_within_one": 1.0
+  },
+  {
+   "method": "granger (pairwise baseline)",
+   "n_edges": 52,
+   "n_true_edges": 11,
+   "skeleton_precision": 0.344,
+   "skeleton_recall": 1.0,
+   "skeleton_f1": 0.512,
+   "directed_precision": 0.212,
+   "directed_recall": 1.0,
+   "directed_f1": 0.349,
+   "shd": 27,
+   "direction_accuracy": 0.647,
+   "lag_accuracy": 0.818,
+   "lag_within_one": 0.909
+  },
+  {
+   "method": "correlation >= 0.6 (baseline)",
+   "n_edges": 31,
+   "n_true_edges": 11,
+   "skeleton_precision": 0.323,
+   "skeleton_recall": 0.909,
+   "skeleton_f1": 0.476,
+   "directed_precision": 0.0,
+   "directed_recall": 0.0,
+   "directed_f1": 0.0,
+   "shd": 32,
+   "direction_accuracy": null,
+   "lag_accuracy": null,
+   "lag_within_one": null
+  }
+ ],
+ "root_cause": {
+  "n_episodes": 5,
+  "episodes_with_incident": 5,
+  "top1_accuracy": 0.8,
+  "top3_accuracy": 1.0,
+  "mean_reciprocal_rank": 0.9,
+  "mean_fault_recall_at_3": 0.933,
+  "baseline_most_anomalous_top1": 1.0,
+  "baseline_earliest_onset_top1": 0.8,
+  "baseline_most_anomalous_mrr": 1.0,
+  "baseline_earliest_onset_mrr": 0.9,
+  "hypothesis_precision": 0.72,
+  "baseline_list_precision": 0.539,
+  "false_incidents": 0,
+  "per_episode": [
+   {
+    "episode_id": 1,
+    "name": "cooling_degradation",
+    "true_roots": [
+     "coolant_flow_lpm"
+    ],
+    "incident_id": "incident_1",
+    "ranked": [
+     "coolant_flow_lpm",
+     "production_output_upm",
+     "coolant_temp_c"
+    ],
+    "reciprocal_rank": 1.0,
+    "top1_hit": true,
+    "top3_hit": true,
+    "fault_recall_at_3": 1.0,
+    "baseline_most_anomalous_rank": 1,
+    "baseline_earliest_onset_rank": 1
+   },
+   {
+    "episode_id": 2,
+    "name": "hydraulic_pressure_loss",
+    "true_roots": [
+     "hydraulic_pressure_bar"
+    ],
+    "incident_id": "incident_2",
+    "ranked": [
+     "hydraulic_pressure_bar"
+    ],
+    "reciprocal_rank": 1.0,
+    "top1_hit": true,
+    "top3_hit": true,
+    "fault_recall_at_3": 1.0,
+    "baseline_most_anomalous_rank": 1,
+    "baseline_earliest_onset_rank": 1
+   },
+   {
+    "episode_id": 3,
+    "name": "bearing_degradation",
+    "true_roots": [
+     "motor_temp_c",
+     "motor_vibration_mm_s"
+    ],
+    "incident_id": "incident_4",
+    "ranked": [
+     "power_kw",
+     "motor_vibration_mm_s",
+     "motor_temp_c"
+    ],
+    "reciprocal_rank": 0.5,
+    "top1_hit": false,
+    "top3_hit": true,
+    "fault_recall_at_3": 1.0,
+    "baseline_most_anomalous_rank": 1,
+    "baseline_earliest_onset_rank": 1
+   },
+   {
+    "episode_id": 4,
+    "name": "sensor_malfunction",
+    "true_roots": [
+     "motor_temp_c"
+    ],
+    "incident_id": "incident_5",
+    "ranked": [
+     "motor_temp_c"
+    ],
+    "reciprocal_rank": 1.0,
+    "top1_hit": true,
+    "top3_hit": true,
+    "fault_recall_at_3": 1.0,
+    "baseline_most_anomalous_rank": 1,
+    "baseline_earliest_onset_rank": 1
+   },
+   {
+    "episode_id": 5,
+    "name": "multi_fault",
+    "true_roots": [
+     "coolant_flow_lpm",
+     "hydraulic_pressure_bar",
+     "motor_temp_c",
+     "motor_vibration_mm_s"
+    ],
+    "incident_id": "incident_6",
+    "ranked": [
+     "coolant_flow_lpm",
+     "hydraulic_pressure_bar",
+     "power_kw",
+     "motor_vibration_mm_s",
+     "ambient_temp_c"
+    ],
+    "reciprocal_rank": 1.0,
+    "top1_hit": true,
+    "top3_hit": true,
+    "fault_recall_at_3": 0.667,
+    "baseline_most_anomalous_rank": 1,
+    "baseline_earliest_onset_rank": 2
+   }
+  ],
+  "baseline_correlation_hub": {
+   "n": 5,
+   "top1": 0.4,
+   "top3": 0.8,
+   "mrr": 0.65
+  }
+ },
+ "sensor": {
+  "per_kind": {
+   "frozen": {
+    "n": 0,
+    "flagged": 0,
+    "kind_exact": 0,
+    "verdicts": {}
+   },
+   "spike": {
+    "n": 0,
+    "flagged": 0,
+    "kind_exact": 0,
+    "verdicts": {}
+   },
+   "drift": {
+    "n": 0,
+    "flagged": 0,
+    "kind_exact": 0,
+    "verdicts": {}
+   },
+   "bias": {
+    "n": 0,
+    "flagged": 0,
+    "kind_exact": 0,
+    "verdicts": {}
+   },
+   "disconnect": {
+    "n": 0,
+    "flagged": 0,
+    "kind_exact": 0,
+    "verdicts": {}
+   }
+  },
+  "spurious_flags": 1,
+  "healthy_rows": 6920,
+  "n_flags_total": 22
+ },
+ "incidents": [
+  {
+   "incident_id": "incident_1",
+   "root_candidates": [
+    "coolant_flow_lpm",
+    "production_output_upm"
+   ],
+   "root_top1_correct": true,
+   "adaptive": {
+    "incident_id": "seed74747/noise_high/incident_1",
+    "anchor": "2026-01-01 17:57:00",
+    "root_candidates": [],
+    "status": "partial",
+    "selected": [
+     "coolant_flow_lpm"
+    ],
+    "selected_cost": 13.0,
+    "predicted_met": false,
+    "predicted_probability": 0.0,
+    "true_met": true,
+    "true_worst_z": -0.10735387900253954,
+    "oracle_feasible": true,
+    "baseline_true_worst_z": 25.400184432084476,
+    "baseline_true_met": false,
+    "infeasibility_agrees": null,
+    "forecast_mae_model_pct": {
+     "10": 1.801572860853436,
+     "30": 3.2607448441046487,
+     "60": 5.4265638295735465
+    },
+    "forecast_mae_persistence_pct": {
+     "10": 2.747796014674284,
+     "30": 4.129574334908714,
+     "60": 6.294543237636691
+    },
+    "model_vs_oracle_baseline_pct": 0.42184161580359636,
+    "assumption_gap_pct": 3.2771398278279658,
+    "effect_abs_error_pct": 4.969430911780412,
+    "effect_abs_error_z": 0.23095135241353493,
+    "effect_sign_accuracy": 0.8,
+    "effect_n": 60,
+    "naive_restore_cost": 17.08,
+    "naive_restore_true_met": true,
+    "naive_best_improvement_cost": 28.4,
+    "stable": null,
+    "stability_cost_range_pct": null,
+    "seconds": 0.7,
+    "true_safety": {
+     "violated": false,
+     "variables": []
+    },
+    "confidence": {
+     "overall": "low",
+     "limiting": "optimization",
+     "run_overall": "low",
+     "components": {
+      "data_quality": "low",
+      "anomaly_detection": "high",
+      "causal_structure": "high",
+      "root_cause": "high"
+     }
+    }
+   },
+   "fixed": {
+    "incident_id": "seed74747/noise_high/incident_1",
+    "anchor": "2026-01-01 17:57:00",
+    "root_candidates": [],
+    "status": "partial",
+    "selected": [
+     "coolant_flow_lpm"
+    ],
+    "selected_cost": 8.5,
+    "predicted_met": false,
+    "predicted_probability": 0.0,
+    "true_met": true,
+    "true_worst_z": 2.2275664058825324,
+    "oracle_feasible": true,
+    "baseline_true_worst_z": 25.400184432084476,
+    "baseline_true_met": false,
+    "infeasibility_agrees": null,
+    "forecast_mae_model_pct": {
+     "10": 2.9314184597395117,
+     "30": 5.288504849559102,
+     "60": 7.869259697122552
+    },
+    "forecast_mae_persistence_pct": {
+     "10": 2.747796014674284,
+     "30": 4.129574334908714,
+     "60": 6.294543237636691
+    },
+    "model_vs_oracle_baseline_pct": 2.5365383909747923,
+    "assumption_gap_pct": 3.2771398278279658,
+    "effect_abs_error_pct": 4.96943091178041,
+    "effect_abs_error_z": 0.23095135241353493,
+    "effect_sign_accuracy": 0.8,
+    "effect_n": 60,
+    "naive_restore_cost": 17.08,
+    "naive_restore_true_met": true,
+    "naive_best_improvement_cost": 28.4,
+    "stable": null,
+    "stability_cost_range_pct": null,
+    "seconds": 0.6,
+    "true_safety": {
+     "violated": false,
+     "variables": []
+    }
+   }
+  },
+  {
+   "incident_id": "incident_2",
+   "root_candidates": [
+    "hydraulic_pressure_bar"
+   ],
+   "root_top1_correct": true,
+   "adaptive": {
+    "incident_id": "seed74747/noise_high/incident_2",
+    "anchor": "2026-01-02 21:03:00",
+    "root_candidates": [],
+    "status": "optimal",
+    "selected": [
+     "load_setpoint_pct"
+    ],
+    "selected_cost": 3.353,
+    "predicted_met": true,
+    "predicted_probability": 0.8,
+    "true_met": true,
+    "true_worst_z": 2.6009042842579246,
+    "oracle_feasible": true,
+    "baseline_true_worst_z": 25.98086021520071,
+    "baseline_true_met": false,
+    "infeasibility_agrees": true,
+    "forecast_mae_model_pct": {
+     "10": 2.1181913703232897,
+     "30": 3.3327942236042682,
+     "60": 6.494677093653498
+    },
+    "forecast_mae_persistence_pct": {
+     "10": 2.176011527287293,
+     "30": 2.6895618318164454,
+     "60": 5.3904634515550285
+    },
+    "model_vs_oracle_baseline_pct": 0.5303669635657394,
+    "assumption_gap_pct": 3.1351946406339364,
+    "effect_abs_error_pct": 5.973263653350736,
+    "effect_abs_error_z": 0.19505672494716741,
+    "effect_sign_accuracy": 0.8,
+    "effect_n": 60,
+    "naive_restore_cost": 15.636,
+    "naive_restore_true_met": false,
+    "naive_best_improvement_cost": 5.092,
+    "stable": null,
+    "stability_cost_range_pct": null,
+    "seconds": 0.6,
+    "true_safety": {
+     "violated": false,
+     "variables": []
+    },
+    "confidence": {
+     "overall": "low",
+     "limiting": "optimization",
+     "run_overall": "high",
+     "components": {
+      "data_quality": "high",
+      "anomaly_detection": "high",
+      "causal_structure": "high",
+      "root_cause": "high"
+     }
+    }
+   },
+   "fixed": {
+    "incident_id": "seed74747/noise_high/incident_2",
+    "anchor": "2026-01-02 21:03:00",
+    "root_candidates": [],
+    "status": "optimal",
+    "selected": [
+     "load_setpoint_pct"
+    ],
+    "selected_cost": 3.629,
+    "predicted_met": true,
+    "predicted_probability": 1.0,
+    "true_met": true,
+    "true_worst_z": -0.0438833579440682,
+    "oracle_feasible": true,
+    "baseline_true_worst_z": 25.98086021520071,
+    "baseline_true_met": false,
+    "infeasibility_agrees": true,
+    "forecast_mae_model_pct": {
+     "10": 2.1181913703232897,
+     "30": 3.3327942236042682,
+     "60": 6.494677093653498
+    },
+    "forecast_mae_persistence_pct": {
+     "10": 2.176011527287293,
+     "30": 2.6895618318164454,
+     "60": 5.3904634515550285
+    },
+    "model_vs_oracle_baseline_pct": 0.5303669635657394,
+    "assumption_gap_pct": 3.1351946406339364,
+    "effect_abs_error_pct": 5.973263653350736,
+    "effect_abs_error_z": 0.19505672494716741,
+    "effect_sign_accuracy": 0.8,
+    "effect_n": 60,
+    "naive_restore_cost": 15.636,
+    "naive_restore_true_met": false,
+    "naive_best_improvement_cost": 5.092,
+    "stable": null,
+    "stability_cost_range_pct": null,
+    "seconds": 0.6,
+    "true_safety": {
+     "violated": false,
+     "variables": []
+    }
+   }
+  },
+  {
+   "incident_id": "incident_4",
+   "root_candidates": [
+    "power_kw",
+    "motor_vibration_mm_s"
+   ],
+   "root_top1_correct": false,
+   "adaptive": {
+    "incident_id": "seed74747/noise_high/incident_4",
+    "anchor": "2026-01-04 03:30:00",
+    "root_candidates": [],
+    "status": "infeasible",
+    "selected": [],
+    "selected_cost": null,
+    "predicted_met": null,
+    "predicted_probability": null,
+    "true_met": null,
+    "true_worst_z": null,
+    "oracle_feasible": false,
+    "baseline_true_worst_z": 31.029329777498702,
+    "baseline_true_met": false,
+    "infeasibility_agrees": true,
+    "forecast_mae_model_pct": {
+     "10": 2.322909004426617,
+     "30": 3.5868699502519834,
+     "60": 3.0779006181479938
+    },
+    "forecast_mae_persistence_pct": {
+     "10": 2.5416742804879724,
+     "30": 3.4878710004436284,
+     "60": 3.132304272461851
+    },
+    "model_vs_oracle_baseline_pct": 0.6498287819218558,
+    "assumption_gap_pct": 3.751800576839162,
+    "effect_abs_error_pct": 5.112923123768432,
+    "effect_abs_error_z": 0.09893220438617993,
+    "effect_sign_accuracy": 0.8245614035087719,
+    "effect_n": 57,
+    "naive_restore_cost": 7.271000000000001,
+    "naive_restore_true_met": false,
+    "naive_best_improvement_cost": null,
+    "stable": null,
+    "stability_cost_range_pct": null,
+    "seconds": 0.6,
+    "confidence": {
+     "overall": "insufficient",
+     "limiting": "causal_structure",
+     "run_overall": "insufficient",
+     "components": {
+      "data_quality": "high",
+      "anomaly_detection": "high",
+      "causal_structure": "insufficient",
+      "root_cause": "low"
+     }
+    }
+   },
+   "fixed": {
+    "incident_id": "seed74747/noise_high/incident_4",
+    "anchor": "2026-01-04 03:30:00",
+    "root_candidates": [],
+    "status": "partial",
+    "selected": [
+     "load_setpoint_pct",
+     "hydraulic_pressure_bar"
+    ],
+    "selected_cost": 4.504,
+    "predicted_met": false,
+    "predicted_probability": 0.0,
+    "true_met": false,
+    "true_worst_z": 10.195723799291331,
+    "oracle_feasible": false,
+    "baseline_true_worst_z": 31.029329777498702,
+    "baseline_true_met": false,
+    "infeasibility_agrees": null,
+    "forecast_mae_model_pct": {
+     "10": 2.40927534023987,
+     "30": 4.10898857961792,
+     "60": 3.797189520239713
+    },
+    "forecast_mae_persistence_pct": {
+     "10": 2.5416742804879724,
+     "30": 3.4878710004436284,
+     "60": 3.132304272461851
+    },
+    "model_vs_oracle_baseline_pct": 1.338014860742933,
+    "assumption_gap_pct": 3.751800576839162,
+    "effect_abs_error_pct": 5.11292312376843,
+    "effect_abs_error_z": 0.09893220438617993,
+    "effect_sign_accuracy": 0.8245614035087719,
+    "effect_n": 57,
+    "naive_restore_cost": 7.271000000000001,
+    "naive_restore_true_met": false,
+    "naive_best_improvement_cost": null,
+    "stable": null,
+    "stability_cost_range_pct": null,
+    "seconds": 0.6,
+    "true_safety": {
+     "violated": false,
+     "variables": []
+    }
+   }
+  },
+  {
+   "incident_id": "incident_5",
+   "root_candidates": [
+    "motor_temp_c"
+   ],
+   "root_top1_correct": true,
+   "adaptive": {
+    "incident_id": "seed74747/noise_high/incident_5",
+    "anchor": "2026-01-05 04:24:00",
+    "root_candidates": [],
+    "status": "infeasible",
+    "selected": [],
+    "selected_cost": null,
+    "predicted_met": null,
+    "predicted_probability": null,
+    "true_met": null,
+    "true_worst_z": null,
+    "oracle_feasible": true,
+    "baseline_true_worst_z": 0.12594349399472365,
+    "baseline_true_met": true,
+    "infeasibility_agrees": false,
+    "forecast_mae_model_pct": {
+     "10": 2.147449759802258,
+     "30": 2.0560058613725207,
+     "60": 2.4563683972755013
+    },
+    "forecast_mae_persistence_pct": {
+     "10": 2.559696419103423,
+     "30": 2.42439242362335,
+     "60": 2.7483376098028347
+    },
+    "model_vs_oracle_baseline_pct": 5.352433740468131,
+    "assumption_gap_pct": 5.4094302783469645,
+    "effect_abs_error_pct": 5.321201826401897,
+    "effect_abs_error_z": 0.11554301015523716,
+    "effect_sign_accuracy": 0.8181818181818182,
+    "effect_n": 66,
+    "naive_restore_cost": 4.407,
+    "naive_restore_true_met": true,
+    "naive_best_improvement_cost": 17.77,
+    "stable": null,
+    "stability_cost_range_pct": null,
+    "seconds": 0.6,
+    "confidence": {
+     "overall": "insufficient",
+     "limiting": "causal_structure",
+     "run_overall": "insufficient",
+     "components": {
+      "data_quality": "high",
+      "anomaly_detection": "high",
+      "causal_structure": "insufficient",
+      "root_cause": "low"
+     }
+    }
+   },
+   "fixed": {
+    "incident_id": "seed74747/noise_high/incident_5",
+    "anchor": "2026-01-05 04:24:00",
+    "root_candidates": [],
+    "status": "infeasible",
+    "selected": [],
+    "selected_cost": null,
+    "predicted_met": null,
+    "predicted_probability": null,
+    "true_met": null,
+    "true_worst_z": null,
+    "oracle_feasible": true,
+    "baseline_true_worst_z": 0.12594349399472365,
+    "baseline_true_met": true,
+    "infeasibility_agrees": false,
+    "forecast_mae_model_pct": {
+     "10": 2.147449759802258,
+     "30": 2.0560058613725207,
+     "60": 2.4563683972755013
+    },
+    "forecast_mae_persistence_pct": {
+     "10": 2.559696419103423,
+     "30": 2.42439242362335,
+     "60": 2.7483376098028347
+    },
+    "model_vs_oracle_baseline_pct": 5.352433740468131,
+    "assumption_gap_pct": 5.4094302783469645,
+    "effect_abs_error_pct": 5.321201826401897,
+    "effect_abs_error_z": 0.11554301015523716,
+    "effect_sign_accuracy": 0.8181818181818182,
+    "effect_n": 66,
+    "naive_restore_cost": 4.407,
+    "naive_restore_true_met": true,
+    "naive_best_improvement_cost": 17.77,
+    "stable": null,
+    "stability_cost_range_pct": null,
+    "seconds": 0.6
+   }
+  },
+  {
+   "incident_id": "incident_6",
+   "root_candidates": [
+    "coolant_flow_lpm",
+    "hydraulic_pressure_bar"
+   ],
+   "root_top1_correct": true,
+   "adaptive": {
+    "incident_id": "seed74747/noise_high/incident_6",
+    "anchor": "2026-01-06 12:28:00",
+    "root_candidates": [],
+    "status": "partial",
+    "selected": [
+     "load_setpoint_pct",
+     "coolant_flow_lpm"
+    ],
+    "selected_cost": 14.376,
+    "predicted_met": false,
+    "predicted_probability": 0.0,
+    "true_met": true,
+    "true_worst_z": 2.0415294604147567,
+    "oracle_feasible": false,
+    "baseline_true_worst_z": 26.02131814728427,
+    "baseline_true_met": false,
+    "infeasibility_agrees": null,
+    "forecast_mae_model_pct": {
+     "10": 1.6162194336954552,
+     "30": 2.321224077763593,
+     "60": 3.1477809370427163
+    },
+    "forecast_mae_persistence_pct": {
+     "10": 1.7451230236331206,
+     "30": 2.367148592347084,
+     "60": 3.206806332717845
+    },
+    "model_vs_oracle_baseline_pct": 0.9718564696167876,
+    "assumption_gap_pct": 2.1453304062519605,
+    "effect_abs_error_pct": 2.9475454406970187,
+    "effect_abs_error_z": 0.0941033498637053,
+    "effect_sign_accuracy": 0.8113207547169812,
+    "effect_n": 53,
+    "naive_restore_cost": 16.859,
+    "naive_restore_true_met": false,
+    "naive_best_improvement_cost": null,
+    "stable": null,
+    "stability_cost_range_pct": null,
+    "seconds": 0.6,
+    "true_safety": {
+     "violated": false,
+     "variables": []
+    },
+    "confidence": {
+     "overall": "low",
+     "limiting": "optimization",
+     "run_overall": "low",
+     "components": {
+      "data_quality": "low",
+      "anomaly_detection": "high",
+      "causal_structure": "high",
+      "root_cause": "low"
+     }
+    }
+   },
+   "fixed": {
+    "incident_id": "seed74747/noise_high/incident_6",
+    "anchor": "2026-01-06 12:28:00",
+    "root_candidates": [],
+    "status": "partial",
+    "selected": [
+     "load_setpoint_pct",
+     "coolant_flow_lpm"
+    ],
+    "selected_cost": 9.823,
+    "predicted_met": false,
+    "predicted_probability": 0.0,
+    "true_met": false,
+    "true_worst_z": 11.808765199611049,
+    "oracle_feasible": false,
+    "baseline_true_worst_z": 26.02131814728427,
+    "baseline_true_met": false,
+    "infeasibility_agrees": null,
+    "forecast_mae_model_pct": {
+     "10": 1.7720034517804948,
+     "30": 2.7116403703159166,
+     "60": 3.845892075513931
+    },
+    "forecast_mae_persistence_pct": {
+     "10": 1.7451230236331206,
+     "30": 2.367148592347084,
+     "60": 3.206806332717845
+    },
+    "model_vs_oracle_baseline_pct": 1.845928046869556,
+    "assumption_gap_pct": 2.1453304062519605,
+    "effect_abs_error_pct": 2.9475454406970187,
+    "effect_abs_error_z": 0.0941033498637053,
+    "effect_sign_accuracy": 0.8113207547169812,
+    "effect_n": 53,
+    "naive_restore_cost": 16.859,
+    "naive_restore_true_met": false,
+    "naive_best_improvement_cost": null,
+    "stable": null,
+    "stability_cost_range_pct": null,
+    "seconds": 0.6,
+    "true_safety": {
+     "violated": false,
+     "variables": []
+    }
+   }
+  }
+ ],
+ "system": {
+  "stage_seconds": {
+   "data_prep": 0.257,
+   "anomaly": 0.153,
+   "causal_discovery": 0.544,
+   "root_cause": 0.03,
+   "sensor_diagnostics": 0.026,
+   "optimization_adaptive": 11.514,
+   "optimization_fixed": 11.426
+  },
+  "total_seconds": 30.82,
+  "peak_rss_mb": 128.2,
+  "n_incidents": 5
+ },
+ "error": null
+}
