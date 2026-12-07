@@ -1,0 +1,133 @@
+/* NeuroRoute design tokens.
+   The six reference colours are used as given. Surface steps and the accent-text tint are mixes of those same six
+   colours (no new hues), so the whole interface stays inside the reference palette. */
+:root {
+  /* reference palette */
+  --ink:    #0C0D0E;
+  --slate:  #595C5E;
+  --mist:   #A4ACB3;
+  --steel:  #CAD6E0;
+  --frost:  #DBE4E8;
+  --indigo: #3349D8;
+
+  /* surfaces: ink lifted toward steel */
+  --bg:        var(--ink);
+  --surface-1: color-mix(in srgb, var(--ink) 95%, var(--steel));  /* sidebar, topbar */
+  --surface-2: color-mix(in srgb, var(--ink) 92%, var(--steel));  /* panels */
+  --surface-3: color-mix(in srgb, var(--ink) 86%, var(--steel));  /* raised, hover */
+  --surface-4: color-mix(in srgb, var(--ink) 78%, var(--steel));  /* pressed, selected */
+
+  /* lines */
+  --line:        color-mix(in srgb, var(--slate) 42%, transparent);
+  --line-strong: color-mix(in srgb, var(--slate) 80%, transparent);
+  --line-faint:  color-mix(in srgb, var(--slate) 22%, transparent);
+
+  /* text */
+  --text-1: var(--frost);   /* primary */
+  --text-2: var(--steel);   /* secondary, emphasised */
+  --text-3: var(--mist);    /* muted */
+  --text-4: var(--slate);   /* decorative only, never body copy */
+
+  /* roles (same six colours; remapped per theme so components never name a raw colour) */
+  --fg-1: var(--frost);  --fg-2: var(--steel);  --fg-3: var(--mist);  --fg-4: var(--slate);  --fg-inv: var(--ink);
+  --mark: var(--steel); --mark-soft: var(--mist);   /* strokes and bars that must read as data, not text */
+
+  /* accent */
+  --accent:        var(--indigo);
+  --accent-hover:  color-mix(in srgb, var(--indigo) 82%, var(--frost));
+  --accent-text:   color-mix(in srgb, var(--indigo) 45%, var(--frost));  /* readable indigo on dark */
+  --accent-wash:   color-mix(in srgb, var(--indigo) 20%, transparent);
+  --accent-wash-2: color-mix(in srgb, var(--indigo) 34%, transparent);
+  --accent-line:   color-mix(in srgb, var(--indigo) 70%, var(--frost) 8%);
+  --on-accent:     var(--frost);
+
+  /* geometry: deliberately tight */
+  --r-1: 2px;
+  --r-2: 4px;
+  --sidebar-w: 248px;
+  --sidebar-w-collapsed: 64px;
+  --topbar-h: 56px;
+  --gap: 16px;
+  --pad: 20px;
+  --pad-sm: 14px;
+  --row-h: 40px;
+
+  /* type */
+  --font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Inter Tight", "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
+
+  --fs-micro: 11px;
+  --fs-small: 12.5px;
+  --fs-body: 14px;
+  --fs-lead: 16px;
+  --fs-h3: 18px;
+  --fs-h2: 24px;
+  --fs-h1: 32px;
+  --fs-num: 44px;
+
+  /* motion */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: 120ms;
+  --t-med: 220ms;
+
+  --shadow-pop: 0 18px 48px rgba(0, 0, 0, .55), 0 0 0 1px var(--line-strong);
+  --shadow-card: none;
+  --scrim: rgba(0, 0, 0, .6);
+  color-scheme: dark;
+}
+
+/* Light theme: frost and steel carry the surfaces, ink and slate carry the text, indigo stays the single accent. */
+[data-theme="light"] {
+  --bg:        var(--frost);
+  --surface-1: color-mix(in srgb, var(--frost) 55%, #fff);     /* sidebar, topbar */
+  --surface-2: color-mix(in srgb, var(--frost) 22%, #fff);     /* panels */
+  --surface-3: color-mix(in srgb, var(--frost) 62%, #fff);     /* raised, hover */
+  --surface-4: var(--steel);                                    /* pressed, selected */
+
+  --line:        color-mix(in srgb, var(--mist) 60%, transparent);
+  --line-strong: color-mix(in srgb, var(--mist) 100%, transparent);
+  --line-faint:  color-mix(in srgb, var(--mist) 32%, transparent);
+
+  --fg-1: var(--ink);
+  --fg-2: color-mix(in srgb, var(--ink) 55%, var(--slate));
+  --fg-3: var(--slate);
+  --fg-4: var(--mist);
+  --fg-inv: var(--frost);
+  --mark: var(--slate); --mark-soft: var(--mist);
+
+  --text-1: var(--ink);
+  --text-2: color-mix(in srgb, var(--ink) 55%, var(--slate));
+  --text-3: var(--slate);
+  --text-4: var(--mist);
+
+  --accent-hover:  color-mix(in srgb, var(--indigo) 82%, var(--ink));
+  --accent-text:   color-mix(in srgb, var(--indigo) 90%, var(--ink));
+  --accent-wash:   color-mix(in srgb, var(--indigo) 9%, transparent);
+  --accent-wash-2: color-mix(in srgb, var(--indigo) 16%, transparent);
+  --accent-line:   var(--indigo);
+  --on-accent:     #fff;
+
+  --shadow-pop: 0 18px 44px rgba(12, 13, 14, .16), 0 0 0 1px var(--line-strong);
+  --shadow-card: 0 1px 2px rgba(12, 13, 14, .06), 0 6px 18px -10px rgba(12, 13, 14, .18);
+  --scrim: rgba(12, 13, 14, .36);
+  color-scheme: light;
+}
+
+[data-density="compact"] {
+  --gap: 12px;
+  --pad: 14px;
+  --pad-sm: 10px;
+  --row-h: 32px;
+  --fs-body: 13px;
+  --fs-num: 36px;
+}
+
+[data-motion="reduce"] *, [data-motion="reduce"] *::before, [data-motion="reduce"] *::after {
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}

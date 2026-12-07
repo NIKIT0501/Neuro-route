@@ -6,7 +6,7 @@ Linux / macOS:                          ./run.sh setup    then   ./run.sh demo
 Any OS:                                 python run.py setup | test | demo | serve | evaluate | benchmark | all
 
 demo      full pipeline on synthetic data, prints incident, recommendation, confidence (about 1 min)
-serve     API at http://127.0.0.1:8000, interactive docs at /docs
+serve     API at http://127.0.0.1:8000, web UI at /app/, interactive docs at /docs
 test      automated tests
 evaluate  Phase 9 benchmark rerun on 2 seeds, writes evaluation/phase9_rerun/
 

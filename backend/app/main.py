@@ -1,11 +1,13 @@
 """NeuroRoute FastAPI application entrypoint."""
 
 import logging
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api.routes import anomalies, causal, dashboard, datasets, health, interventions, reliability
 from app.core.config import get_settings
@@ -39,6 +41,11 @@ app.include_router(causal.router, prefix=settings.api_v1_prefix)
 app.include_router(interventions.router, prefix=settings.api_v1_prefix)
 app.include_router(reliability.router, prefix=settings.api_v1_prefix)
 app.include_router(dashboard.router, prefix=settings.api_v1_prefix)
+
+# The browser UI (plain HTML/CSS/JS, no build step) is served from the same origin at /app when the folder exists.
+_FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
+if (_FRONTEND_DIR / "index.html").is_file():
+    app.mount("/app", StaticFiles(directory=_FRONTEND_DIR, html=True), name="frontend")
 
 
 @app.exception_handler(AppError)

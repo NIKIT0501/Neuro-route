@@ -54,7 +54,7 @@ copy .env.example .env     # optional
 # generate + process the default dataset (seed 42, 10,000 steps) and print the quality report
 .venv\Scripts\python.exe -m app.data.generate --seed 42 --n-steps 10000
 
-# API server -> http://127.0.0.1:8000/docs
+# API server -> http://127.0.0.1:8000/docs   (web UI -> http://127.0.0.1:8000/app/)
 .venv\Scripts\python.exe -m uvicorn app.main:app --reload
 
 .venv\Scripts\python.exe -m app.anomaly.run --seed 42 --out-dir ..\evaluation   # anomaly evaluation report
@@ -106,3 +106,8 @@ backend/app/{anomaly,causal,intervention,reliability,evaluation,perf}
 backend/tests/{data,api,anomaly,causal,intervention,reliability,evaluation}
 docs/
 ```
+
+
+## Web UI
+
+The 11-screen frontend lives in `frontend/` (vanilla ES modules, no build step, no extra dependencies). `python run.py serve`, then open http://127.0.0.1:8000/app/. Light (default) and dark themes built on six reference colours; switch with the sun/moon button in the top bar or in Settings (`#DBE4E8 #CAD6E0 #A4ACB3 #0C0D0E #595C5E #3349D8`); tokens are in `frontend/css/tokens.css`.

@@ -99,7 +99,7 @@ def main() -> None:
     elif cmd == "demo":
         run([py(), "-c", DEMO])
     elif cmd == "serve":
-        print("API: http://127.0.0.1:8000   docs: http://127.0.0.1:8000/docs   (Ctrl+C to stop)")
+        print("UI: http://127.0.0.1:8000/app/   API: http://127.0.0.1:8000   docs: http://127.0.0.1:8000/docs   (Ctrl+C to stop)")
         run([py(), "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000"])
     elif cmd == "evaluate":
         out = ROOT / "evaluation" / "phase9_rerun"
