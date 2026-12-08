@@ -14,7 +14,7 @@
 | 7 | Optimizer improvement (`docs/optimization_engine.md`) | Done for the diagnosed failure; staged planning and grid refinement **not** implemented |
 | 8 | Performance (`evaluation/performance_report.md`) | Done |
 | 9 | Evaluation & robustness framework (`evaluation/benchmark_report.md`, `robustness_report.md`, `comparison_report.md`) | Done (synthetic data only) |
-| - | Dashboard-ready backend (`docs/api_reference.md`) | Done as an API contract; **no frontend exists** |
+| - | Dashboard-ready backend (`docs/api_reference.md`) | Done as an API contract; React frontend in `frontend-app/` |
 
 Read `docs/limitations.md` and `docs/FINAL_PROJECT_REPORT.md` before relying on any number. Everything was developed and tested on Linux; nothing was run on Windows.
 
@@ -110,4 +110,4 @@ docs/
 
 ## Web UI
 
-The 11-screen frontend lives in `frontend/` (vanilla ES modules, no build step, no extra dependencies). `python run.py serve`, then open http://127.0.0.1:8000/app/. Light (default) and dark themes built on six reference colours; switch with the sun/moon button in the top bar or in Settings (`#DBE4E8 #CAD6E0 #A4ACB3 #0C0D0E #595C5E #3349D8`); tokens are in `frontend/css/tokens.css`.
+The UI is a React + TypeScript app in `frontend-app/` (light theme, Inter font, React Flow graph, Framer Motion). A prebuilt copy is in `frontend-app/dist`, so `python run.py serve` and http://127.0.0.1:8000/app/ is all you need. To change it: `cd frontend-app && npm install && npm run dev` (http://localhost:5173/app/, talks to the backend on :8000), then `npm run build`. Sign in (or continue as a guest) on the first screen: profiles are local to the browser, and every analysis is saved under My Projects. The older no-build UI is kept at http://127.0.0.1:8000/classic/.

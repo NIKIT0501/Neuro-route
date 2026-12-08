@@ -1,0 +1,44 @@
+/* Warm theme used by the landing and sign-in pages (peach and orange). The app itself keeps the cool theme. */
+.warm { background: var(--bg); color: var(--text); }
+.w-canvas { position: relative; background: radial-gradient(900px 600px at 85% -10%, #F6B07F, transparent 65%), linear-gradient(160deg, #EE8A52, #E27A44 55%, #DC6C36); padding: 34px 28px 70px; overflow: hidden; }
+.w-canvas::before, .w-canvas::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.35), rgba(255,255,255,.06) 65%); }
+.w-canvas::before { width: 420px; height: 420px; left: -150px; top: -170px; } .w-canvas::after { width: 520px; height: 520px; right: -190px; bottom: -260px; }
+.w-frame { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; border-radius: 22px; background: #FFFBF7; box-shadow: 0 30px 60px -20px rgba(120, 42, 8, .45); overflow: hidden; }
+.w-nav { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 22px 38px; }
+.w-brand { display: flex; align-items: center; gap: 10px; font-size: 17px; letter-spacing: -.01em; color: var(--text); } .w-brand b { font-weight: 750; } .w-brand span { font-weight: 500; }
+.w-links { display: flex; align-items: center; gap: 28px; font-size: 13.5px; font-weight: 550; } .w-links button.lnk { background: none; border: 0; color: var(--text); cursor: pointer; font: inherit; padding: 4px 0; } .w-links button.lnk:hover { color: var(--blue); }
+.w-hero { position: relative; min-height: 520px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: linear-gradient(120deg, #FFFBF7 40%, #FBD9BF 70%, #F3A06A); }
+.w-blob { position: absolute; inset: 0 auto 0 0; width: 62%; height: 100%; z-index: 0; } .w-blob path { fill: #FFFCF9; }
+.w-copy { position: relative; z-index: 2; padding: 20px 20px 70px 92px; }
+.w-vert { position: absolute; left: 34px; bottom: 74px; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); writing-mode: vertical-rl; transform: rotate(180deg); }
+.w-vert::after { content: ""; width: 1px; height: 70px; background: var(--text-3); }
+.w-h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.02; letter-spacing: -.035em; font-weight: 750; margin: 0 0 18px; } .w-h1 em { font-style: normal; color: var(--blue); display: block; font-weight: 650; font-size: .62em; letter-spacing: -.02em; margin-top: 8px; }
+.w-lead { font-size: 16.5px; line-height: 1.6; color: var(--text-2); max-width: 44ch; }
+.w-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.w-chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; } .w-chips span { font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: var(--text); }
+.w-art { position: relative; z-index: 1; height: 100%; min-height: 520px; display: grid; place-items: center; }
+.rings { width: min(620px, 100%); height: auto; margin-right: -90px; } .orbit { animation: orb linear infinite; } .rings:hover .orbit { animation-play-state: paused; }
+@keyframes orb { to { transform: rotate(360deg); } }
+.w-orb { position: absolute; z-index: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #F8C9A2 55%, #EE8A52); box-shadow: inset 0 0 0 7px rgba(255,255,255,.55), 0 10px 24px -10px rgba(190, 80, 20, .5); }
+.w-sec { padding: 78px 0; } .w-sec.alt { background: #fff; border-block: 1px solid var(--border); }
+.w-wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+.w-h2 { font-size: clamp(25px, 3vw, 36px); letter-spacing: -.025em; font-weight: 700; line-height: 1.15; margin: 8px 0 0; max-width: 24ch; }
+.w-strip { padding: 28px 0; background: #fff; border-bottom: 1px solid var(--border); }
+.w-feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; } .w-card { padding: 24px; display: flex; flex-direction: column; gap: 8px; } .w-card h3 { font-size: 16px; }
+.w-ico { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--grad); margin-bottom: 6px; box-shadow: 0 8px 18px -8px #E0592B; transition: transform .25s; } .w-card:hover .w-ico { transform: scale(1.1) rotate(-6deg); }
+.w-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; } .w-step { padding: 26px; position: relative; overflow: hidden; } .w-step .n { font-size: 54px; font-weight: 750; letter-spacing: -.04em; color: var(--blue-100); line-height: 1; } .w-step h3 { margin: 8px 0 6px; }
+.w-demo { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; margin-top: 30px; }
+.w-about { display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; align-items: center; } .w-about ul { margin: 14px 0 0; padding-left: 18px; color: var(--text-2); line-height: 1.8; }
+.w-cta-card { padding: 30px; background: linear-gradient(135deg, #FFE9D6, #FBD0AE); text-align: left; border: 0; }
+.w-foot { padding: 28px 0 40px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-2); }
+.warm .btn { border-radius: 999px; } .warm .btn.primary { padding-inline: 22px; }
+@media (max-width: 980px) { .w-hero { grid-template-columns: 1fr; } .w-copy { padding: 10px 28px 20px 28px; } .w-vert { display: none; } .w-blob { width: 100%; } .w-art { min-height: 360px; } .rings { margin-right: 0; width: min(440px, 100%); } .w-feat, .w-steps { grid-template-columns: 1fr 1fr; } .w-demo, .w-about { grid-template-columns: 1fr; } .w-links .lnk { display: none; } .w-nav { padding: 18px 22px; } }
+@media (max-width: 620px) { .w-feat, .w-steps { grid-template-columns: 1fr; } .w-canvas { padding: 14px 12px 40px; } .w-wrap { padding: 0 18px; } }
+@media (prefers-reduced-motion: reduce) { .orbit { animation: none; } }
+@media (max-width: 980px) { .w-orb { display: none; } }
+
+.w-bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-top: 34px; }
+.w-b0 { grid-column: span 5; } .w-b1 { grid-column: span 7; } .w-b2 { grid-column: span 7; } .w-b3 { grid-column: span 5; } .w-b4 { grid-column: span 6; } .w-b5 { grid-column: span 6; }
+.w-bento > div > .gt { height: 100%; } .w-process { margin-top: 76px; } .w-process .w-steps { margin-top: 30px; } .w-process .gt { min-height: 270px; }
+@media (max-width: 980px) { .w-bento { grid-template-columns: 1fr 1fr; } .w-bento > div { grid-column: span 1 !important; } }
+@media (max-width: 620px) { .w-bento { grid-template-columns: 1fr; } }

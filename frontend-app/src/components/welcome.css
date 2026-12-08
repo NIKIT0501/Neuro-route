@@ -1,0 +1,8 @@
+.welcome { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; padding: 24px 28px; margin-bottom: 18px; border-radius: 20px; border: 1px solid var(--border); background: linear-gradient(120deg, var(--card) 35%, var(--blue-50) 75%, var(--aqua-50)); box-shadow: var(--shadow); }
+.welcome h1 { font-size: 30px; letter-spacing: -.03em; margin: 6px 0 4px; }
+.wb-side { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; background: rgba(255,255,255,.75); border: 1px solid var(--border); align-self: start; }
+.wb-label { color: var(--text-2); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.wb-proj { display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: #fff; font: inherit; cursor: pointer; color: var(--text); transition: border-color .15s, box-shadow .15s; } .wb-proj:hover { border-color: var(--blue); box-shadow: var(--ring); }
+.wb-proj .grow { display: flex; flex-direction: column; min-width: 0; } .wb-proj.sm { padding: 7px 10px; font-size: 13px; }
+.wb-all { display: inline-flex; gap: 4px; align-items: center; color: var(--blue); font-weight: 600; align-self: flex-start; }
+@media (max-width: 860px) { .welcome { grid-template-columns: 1fr; padding: 18px; } }

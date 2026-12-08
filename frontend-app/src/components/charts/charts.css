@@ -1,0 +1,9 @@
+.chart { position: relative; width: 100%; } .chart svg { display: block; overflow: visible; }
+.chart .ax { fill: var(--text-2); font-size: 11px; font-family: var(--font); }
+.chart-empty { display: grid; place-items: center; }
+.chart-tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); padding: 8px 10px; min-width: 150px; display: flex; flex-direction: column; gap: 3px; }
+.sw { width: 8px; height: 8px; border-radius: 50%; display: inline-block; } .sw.line { width: 16px; height: 2px; border-radius: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--text-2); }
+.ring { position: relative; display: inline-grid; place-items: center; flex: none; } .ring svg { position: absolute; inset: 0; } .ring-in { position: relative; text-align: center; line-height: 1.1; }
+.barlist { display: flex; flex-direction: column; gap: 11px; } .bl { display: grid; grid-template-columns: minmax(90px, 160px) 1fr auto; gap: 12px; align-items: center; font-size: 13px; }
+.bl-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bl-val { color: var(--text-2); font-size: 12px; min-width: 28px; text-align: right; }

@@ -1,0 +1,30 @@
+.landing { background: var(--bg); min-height: 100%; overflow-x: hidden; }
+.l-wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+.l-nav { position: sticky; top: 0; z-index: 30; height: 66px; display: flex; align-items: center; background: color-mix(in srgb, var(--bg) 82%, #fff); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); } .l-nav .l-wrap { width: 100%; }
+.l-brand { font-size: 18px; font-weight: 500; letter-spacing: -.02em; } .l-brand b { font-weight: 750; }
+.l-links { display: flex; gap: 28px; } .l-links a { color: var(--text-2); font-weight: 550; font-size: 13.5px; } .l-links a:hover { color: var(--text); }
+.l-hero { position: relative; padding: 64px 0 56px; background: radial-gradient(900px 420px at 80% 0%, var(--violet-50), transparent 70%), radial-gradient(700px 380px at 0% 10%, var(--blue-50), transparent 70%); }
+.l-hero-grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: 44px; align-items: center; }
+.l-pill { display: inline-flex; gap: 7px; align-items: center; padding: 5px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: var(--blue); font-size: 12.5px; font-weight: 600; box-shadow: var(--shadow-sm); }
+.l-h1 { font-size: clamp(36px, 5.2vw, 58px); line-height: 1.05; font-weight: 750; letter-spacing: -.035em; margin: 20px 0 18px; }
+.l-lead { font-size: 17px; line-height: 1.6; color: var(--text-2); max-width: 54ch; } .l-lead i { color: var(--text); font-style: normal; font-weight: 600; }
+.l-tag { margin-top: 30px; display: flex; gap: 14px; font-size: 13px; color: var(--text-2); } .l-tag b { font-weight: 650; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.l-art { padding: 18px; box-shadow: var(--shadow-lg); border-radius: 20px; }
+.l-sec { padding: 76px 0; } .l-sec.alt { background: #fff; border-block: 1px solid var(--border); }
+.l-h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.025em; font-weight: 700; margin-top: 8px; max-width: 24ch; line-height: 1.15; }
+.l-feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; } .l-card { padding: 24px; display: flex; flex-direction: column; gap: 8px; } .l-card h3 { font-size: 16px; }
+.l-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; background: var(--grad); margin-bottom: 6px; box-shadow: 0 8px 18px -8px var(--blue); }
+.l-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; } .l-step { padding: 20px; } .l-num { font: 650 12px var(--mono); color: var(--violet); background: var(--violet-50); padding: 3px 8px; border-radius: 8px; }
+.l-cta { margin-top: 22px; padding: 26px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; background: linear-gradient(135deg, var(--blue-50), var(--violet-50)); }
+.l-foot { padding: 28px 0 40px; border-top: 1px solid var(--border); }
+@media (max-width: 960px) { .l-hero-grid { grid-template-columns: 1fr; } .l-feat, .l-steps { grid-template-columns: 1fr 1fr; } .l-links { display: none; } }
+@media (max-width: 620px) { .l-feat, .l-steps { grid-template-columns: 1fr; } .l-wrap { padding: 0 18px; } .l-hero { padding-top: 36px; } }
+
+.l-strip { padding: 26px 0; background: #fff; border-block: 1px solid var(--border); }
+.l-demo { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; margin-top: 30px; }
+.l-ico.v1 { background: linear-gradient(135deg, var(--violet), var(--aqua)); box-shadow: 0 8px 18px -8px var(--violet); } .l-ico.v2 { background: var(--grad-aqua); box-shadow: 0 8px 18px -8px var(--aqua); }
+.l-ico { transition: transform .25s; } .l-card:hover .l-ico { transform: rotate(-6deg) scale(1.08); }
+.l-h1 em { font-style: normal; background: var(--grad-3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.l-hero { background: radial-gradient(900px 420px at 80% 0%, var(--violet-50), transparent 70%), radial-gradient(700px 380px at 0% 10%, var(--blue-50), transparent 70%), radial-gradient(520px 300px at 55% 100%, var(--aqua-50), transparent 70%); }
+.l-cta { background: linear-gradient(135deg, var(--blue-50), var(--violet-50) 60%, var(--aqua-50)); }
+@media (max-width: 960px) { .l-demo { grid-template-columns: 1fr; } }

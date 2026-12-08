@@ -42,10 +42,15 @@ app.include_router(interventions.router, prefix=settings.api_v1_prefix)
 app.include_router(reliability.router, prefix=settings.api_v1_prefix)
 app.include_router(dashboard.router, prefix=settings.api_v1_prefix)
 
-# The browser UI (plain HTML/CSS/JS, no build step) is served from the same origin at /app when the folder exists.
-_FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
-if (_FRONTEND_DIR / "index.html").is_file():
-    app.mount("/app", StaticFiles(directory=_FRONTEND_DIR, html=True), name="frontend")
+# Browser UI, same origin. /app serves the React build (frontend-app/dist) when it exists, otherwise the
+# plain HTML/JS version; the plain version is always kept at /classic as a no-build fallback.
+_ROOT = Path(__file__).resolve().parents[2]
+_REACT_DIR, _CLASSIC_DIR = _ROOT / "frontend-app" / "dist", _ROOT / "frontend"
+_APP_DIR = _REACT_DIR if (_REACT_DIR / "index.html").is_file() else _CLASSIC_DIR
+if (_APP_DIR / "index.html").is_file():
+    app.mount("/app", StaticFiles(directory=_APP_DIR, html=True), name="frontend")
+if _APP_DIR != _CLASSIC_DIR and (_CLASSIC_DIR / "index.html").is_file():
+    app.mount("/classic", StaticFiles(directory=_CLASSIC_DIR, html=True), name="frontend-classic")
 
 
 @app.exception_handler(AppError)
