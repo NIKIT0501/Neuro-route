@@ -1,4 +1,4 @@
-# NeuroRoute — CausalTwin
+# CAUSYX — CausalTwin
 
 **AI that discovers *why* a system is failing** (hackathon problem SNH-AI-01). Given sensor data and event logs from an industrial line, the system will identify root causes, not just detect anomalies.
 
